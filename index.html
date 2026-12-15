@@ -42,7 +42,7 @@
 
     /* ================= SETUP SCREEN ================= */
     #setup-screen {
-      max-width: 940px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 20px 16px 48px;
     }
@@ -360,6 +360,25 @@
       background: var(--danger-soft);
     }
 
+    .btn-col-remove {
+      min-width: 22px !important;
+      min-height: 22px !important;
+      padding: 0 5px !important;
+      font-size: 0.78rem !important;
+      line-height: 1;
+      border-radius: 5px !important;
+      color: #64748b;
+      border-color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.85);
+      margin-left: auto;
+    }
+
+    .btn-col-remove:hover {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
     /* Export Dropdown Menu */
     .export-dropdown-wrapper {
       position: relative;
@@ -418,20 +437,10 @@
       color: var(--primary);
     }
 
-    .dot-s1 {
+    .series-dot {
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: var(--primary);
-      display: inline-block;
-      flex-shrink: 0;
-    }
-
-    .dot-s2 {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--series2);
       display: inline-block;
       flex-shrink: 0;
     }
@@ -456,20 +465,8 @@
       vertical-align: bottom;
     }
 
-    .data-entry-table th.th-shared-x {
-      background: #f8fafc;
-      color: #0f172a;
-      border-right: 2px solid #cbd5e1;
-    }
-
-    .data-entry-table th.th-s1 {
-      background: #eff6ff;
-      color: #1e3a8a;
-    }
-
-    .data-entry-table th.th-s2 {
-      background: #ecfdf5;
-      color: #065f46;
+    .group-divider-left {
+      border-left: 2px solid #cbd5e1 !important;
     }
 
     .th-series-name-row {
@@ -485,7 +482,8 @@
       font-size: 0.84rem !important;
       font-weight: 700;
       border-radius: 6px !important;
-      background: #ffffff !important;
+      background: rgba(255, 255, 255, 0.95) !important;
+      min-width: 72px;
     }
 
     .shared-badge {
@@ -494,24 +492,21 @@
       font-weight: 700;
       padding: 1px 6px;
       border-radius: 4px;
-      background: #e2e8f0;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid #cbd5e1;
       color: #334155;
       margin-left: 4px;
     }
 
     .data-entry-table td {
       padding: 6px 6px;
-      border-bottom: 1px solid #eef2f6;
+      border-bottom: 1px solid #e2e8f0;
       vertical-align: middle;
-    }
-
-    .data-entry-table td.td-shared-x {
-      border-right: 2px solid #e2e8f0;
-      background: #fafbfc;
     }
 
     .data-entry-table td input {
       min-width: 82px;
+      background: rgba(255, 255, 255, 0.92);
     }
 
     .row-num {
@@ -520,11 +515,13 @@
       color: var(--text-muted);
       font-weight: 600;
       font-size: 0.88rem;
+      background: #f8fafc;
     }
 
     .row-action {
       width: 46px;
       text-align: center !important;
+      background: #f8fafc;
     }
 
     /* Spreadsheet Paste Table Styles */
@@ -559,8 +556,8 @@
     }
 
     .sheet-axis-header {
-      background: #eff6ff;
-      color: #1e3a8a;
+      background: #f1f5f9;
+      color: #1e293b;
       font-weight: 700;
       font-size: 0.88rem;
       padding: 8px 10px !important;
@@ -568,21 +565,11 @@
       white-space: nowrap;
     }
 
-    .sheet-axis-header.s2-header {
-      background: #ecfdf5;
-      color: #065f46;
-    }
-
-    .sheet-axis-header.shared-x-header {
-      background: #f1f5f9;
-      color: #0f172a;
-    }
-
     .sheet-axis-header.sticky-col {
       position: sticky;
       left: 0;
       z-index: 2;
-      min-width: 155px;
+      min-width: 165px;
       box-shadow: 2px 0 4px rgba(15, 23, 42, 0.05);
     }
 
@@ -619,7 +606,7 @@
     }
 
     .sheet-cell-input:focus {
-      background: #f8fafc !important;
+      background: rgba(255, 255, 255, 0.95) !important;
       box-shadow: inset 0 0 0 2px var(--primary) !important;
     }
 
@@ -762,6 +749,8 @@
     #trendline-panel {
       grid-area: trendline;
       padding: 12px 16px;
+      max-height: 44vh;
+      overflow-y: auto;
     }
 
     #datatable-panel {
@@ -803,14 +792,7 @@
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 6px;
-      background: var(--primary-soft);
-      color: var(--primary);
       min-width: 72px;
-    }
-
-    .series-trend-tag.s2 {
-      background: var(--series2-soft);
-      color: var(--series2);
     }
 
     .checkbox-label {
@@ -961,21 +943,6 @@
       vertical-align: top;
     }
 
-    .live-table th.th-shared-x {
-      border-right: 2px solid #cbd5e1;
-      background: #f8fafc;
-    }
-
-    .live-table th.th-s1 {
-      background: #eff6ff;
-      color: #1e3a8a;
-    }
-
-    .live-table th.th-s2 {
-      background: #ecfdf5;
-      color: #065f46;
-    }
-
     /* Inline Editable Header Controls in Analysis Table */
     .live-axis-edit-btn {
       display: inline-flex;
@@ -1047,7 +1014,7 @@
       font-size: 0.83rem !important;
       font-weight: 700;
       border-radius: 6px !important;
-      background: #ffffff !important;
+      background: rgba(255, 255, 255, 0.95) !important;
       min-width: 64px;
     }
 
@@ -1061,19 +1028,15 @@
 
     .live-table td {
       padding: 4px 5px;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
     }
 
-    .live-table td.td-shared-x {
-      border-right: 2px solid #e2e8f0;
-      background: #fafbfc;
-    }
-
-    .live-table input[type="number"] {
+    .live-table td input[type="number"] {
       min-width: 68px;
       min-height: 36px;
       padding: 4px 7px;
       font-size: 0.93rem;
+      background: rgba(255, 255, 255, 0.92);
     }
   </style>
 </head>
@@ -1165,11 +1128,12 @@
       <!-- Mode A: Original Row-by-Row Input -->
       <div id="manual-input-section">
         <div class="table-toolbar">
-          <span class="hint-text" id="manual-hint-text">提示：按 Enter 鍵可自動跳至下一格或新增列；點「+ 新增一組實驗結果」可多加一欄共用 X 軸的 Y 數據。</span>
+          <span class="hint-text" id="manual-hint-text">提示：「新增Ｙ」可共用 X 軸新增一欄 Y 數據；「新增一項實驗」會直接增加一組獨立的 X 與 Y 輸入格。</span>
           <div class="btn-group">
-            <button type="button" class="btn-subtle" id="btn-add-row">+ 新增一列</button>
-            <button type="button" class="btn-subtle" id="btn-add-5rows">+ 新增 5 列</button>
-            <button type="button" class="btn-series2-outline" id="btn-toggle-series2-manual">+ 新增一組實驗結果</button>
+            <button type="button" class="btn-subtle" id="btn-add-row">新增一列</button>
+            <button type="button" class="btn-subtle" id="btn-add-5rows">新增五列</button>
+            <button type="button" class="btn-accent-outline" id="btn-add-y-manual">新增Ｙ</button>
+            <button type="button" class="btn-series2-outline" id="btn-add-exp-manual">新增一項實驗</button>
           </div>
         </div>
         <div class="table-scroll-x">
@@ -1187,7 +1151,8 @@
             <span class="count-badge" id="sheet-group-count">目前組數：5 組</span>
             <button type="button" class="btn-subtle" id="btn-sheet-dec">- 減少組數</button>
             <button type="button" class="btn-subtle" id="btn-sheet-inc">+ 增加組數</button>
-            <button type="button" class="btn-series2-outline" id="btn-toggle-series2-sheet">+ 新增一組實驗結果</button>
+            <button type="button" class="btn-accent-outline" id="btn-add-y-sheet">新增Ｙ</button>
+            <button type="button" class="btn-series2-outline" id="btn-add-exp-sheet">新增一項實驗</button>
           </div>
           <div class="btn-group">
             <button type="button" class="btn-accent-outline" id="btn-sheet-transpose">⇄ 轉置（目前：直向）</button>
@@ -1259,45 +1224,8 @@
         </div>
 
         <div id="trendline-controls-wrapper">
-          <!-- Series 1 (or Single Series) Trendline Row -->
-          <div class="trend-controls">
-            <label class="checkbox-label">
-              <input type="checkbox" id="chk-trendline" checked />
-              <span>趨勢線</span>
-            </label>
-            <span class="series-trend-tag hidden" id="tag-trend-s1">
-              <span class="dot-s1"></span><span id="lbl-trend-s1-name">實驗 1</span>
-            </span>
-            <select id="sel-trend-type-1" class="trend-select-inline" aria-label="第1組趨勢線種類">
-              <option value="linear">直線</option>
-              <option value="parabola">拋物線</option>
-              <option value="polynomial">多項式</option>
-              <option value="exponential">指數</option>
-              <option value="logarithmic">對數</option>
-            </select>
-            <span class="degree-group hidden" id="poly-degree-group-1">
-              <label for="inp-poly-degree-1" style="margin:0;">次方：</label>
-              <input type="number" id="inp-poly-degree-1" class="degree-input" min="1" max="15" step="1" value="3" inputmode="numeric" />
-            </span>
-          </div>
-
-          <!-- Series 2 Trendline Row (shown when 2nd series exists) -->
-          <div class="trend-controls hidden" id="trend-controls-s2">
-            <span class="series-trend-tag s2" style="margin-left: 84px;">
-              <span class="dot-s2"></span><span id="lbl-trend-s2-name">實驗 2</span>
-            </span>
-            <select id="sel-trend-type-2" class="trend-select-inline" aria-label="第2組趨勢線種類">
-              <option value="linear">直線</option>
-              <option value="parabola">拋物線</option>
-              <option value="polynomial">多項式</option>
-              <option value="exponential">指數</option>
-              <option value="logarithmic">對數</option>
-            </select>
-            <span class="degree-group hidden" id="poly-degree-group-2">
-              <label for="inp-poly-degree-2" style="margin:0;">次方：</label>
-              <input type="number" id="inp-poly-degree-2" class="degree-input" min="1" max="15" step="1" value="3" inputmode="numeric" />
-            </span>
-          </div>
+          <!-- Dynamic per-series trendline rows -->
+          <div id="trendline-rows-container"></div>
 
           <!-- Display Toggle Checkboxes -->
           <div class="display-options-box">
@@ -1341,10 +1269,109 @@
   </div>
 
   <script>
-    // ================= STATE =================
-    function createEmptyRows(count = 5) {
-      return Array.from({ length: count }, () => ({ x: '', y1: '', y2: '' }));
+    // ================= PASTEL & CHART PALETTE =================
+    // Gentle, low-saturation pastel backgrounds so numbers remain super legible
+    const SERIES_PALETTE = [
+      {
+        color: '#1d4ed8',       // Blue
+        borderColor: '#1e3a8a',
+        barBg: 'rgba(29, 78, 216, 0.78)',
+        pointStyle: 'circle',
+        pointRadius: 5.5,
+        thBg: '#e8f1ff',
+        thColor: '#1e3a8a',
+        tdBg: '#f4f8ff',
+        tagBg: '#eff6ff',
+        tagColor: '#1d4ed8'
+      },
+      {
+        color: '#059669',       // Emerald Green
+        borderColor: '#065f46',
+        barBg: 'rgba(5, 150, 105, 0.78)',
+        pointStyle: 'triangle',
+        pointRadius: 6.5,
+        thBg: '#e3f7ee',
+        thColor: '#065f46',
+        tdBg: '#f2fbf7',
+        tagBg: '#ecfdf5',
+        tagColor: '#059669'
+      },
+      {
+        color: '#d97706',       // Amber Orange
+        borderColor: '#92400e',
+        barBg: 'rgba(217, 119, 6, 0.78)',
+        pointStyle: 'rectRot',
+        pointRadius: 6,
+        thBg: '#fef0d5',
+        thColor: '#92400e',
+        tdBg: '#fffaf0',
+        tagBg: '#fffbeb',
+        tagColor: '#b45309'
+      },
+      {
+        color: '#7c3aed',       // Violet
+        borderColor: '#5b21b6',
+        barBg: 'rgba(124, 58, 237, 0.78)',
+        pointStyle: 'rect',
+        pointRadius: 5.5,
+        thBg: '#efe8ff',
+        thColor: '#5b21b6',
+        tdBg: '#f8f5ff',
+        tagBg: '#f5f3ff',
+        tagColor: '#6d28d9'
+      },
+      {
+        color: '#e11d48',       // Rose
+        borderColor: '#9f1239',
+        barBg: 'rgba(225, 29, 72, 0.78)',
+        pointStyle: 'star',
+        pointRadius: 6.5,
+        thBg: '#ffe4ea',
+        thColor: '#9f1239',
+        tdBg: '#fff5f7',
+        tagBg: '#fff1f2',
+        tagColor: '#be123c'
+      }
+    ];
+
+    function getPaletteForIndex(idx) {
+      return SERIES_PALETTE[idx % SERIES_PALETTE.length];
     }
+
+    // ================= FLEXIBLE MULTI-EXPERIMENT & MULTI-Y STATE =================
+    let uidCounter = 10;
+    function nextId(prefix) {
+      uidCounter += 1;
+      return `${prefix}_${uidCounter}`;
+    }
+
+    function createEmptyRowObj(experiments) {
+      const row = {};
+      experiments.forEach((exp) => {
+        row[exp.xKey] = '';
+        exp.ys.forEach((yObj) => {
+          row[yObj.yKey] = '';
+        });
+      });
+      return row;
+    }
+
+    const initialExperiments = [
+      {
+        id: 'exp_1',
+        xKey: 'x_1',
+        ys: [
+          {
+            id: 'ser_1',
+            yKey: 'y_1',
+            name: '實驗 1',
+            trendType: 'linear',
+            polyDegree: 3,
+            eqBoxPos: null
+          }
+        ]
+      }
+    ];
 
     const state = {
       xName: '',
@@ -1352,37 +1379,97 @@
       yName: '',
       yUnit: '',
       chartType: 'scatter',
-      hasSecondSeries: false,
-      series1Name: '實驗 1',
-      series2Name: '實驗 2',
+      experiments: initialExperiments,
       inputMode: 'manual', // 'manual' | 'sheet'
-      sheetTransposed: false, // false = vertical, true = horizontal
-      rows: createEmptyRows(5),
+      sheetTransposed: false,
+      rows: Array.from({ length: 5 }, () => createEmptyRowObj(initialExperiments)),
       showTrendline: true,
-      trendType1: 'linear',
-      polyDegree1: 3,
-      trendType2: 'linear',
-      polyDegree2: 3,
       showEquation: true,
       showR2: true,
-      eqBoxPos1: null,
-      eqBoxPos2: null,
       editingAxisInLive: null // null | 'x' | 'y'
     };
 
     let chartInstance = null;
-    let lastRegResult1 = null;
-    let lastRegResult2 = null;
+    let lastRegResults = new Map(); // seriesId -> regression result
+    let eqBoxRects = new Map();       // seriesId -> { x, y, w, h }
+    let draggingSeriesId = null;
+    let dragOffset = { x: 0, y: 0 };
     let undoStack = [];
 
-    // Draggable boxes interaction state
-    let eqBoxRect1 = null;
-    let eqBoxRect2 = null;
-    let draggingBoxIndex = 0; // 0 = none, 1 = series 1 box, 2 = series 2 box
-    let dragOffset = { x: 0, y: 0 };
+    // Flatten all plottable series with palette & experiment metadata
+    function getAllPlottableSeries() {
+      const list = [];
+      state.experiments.forEach((exp, expIdx) => {
+        exp.ys.forEach((yObj, yIdxInExp) => {
+          const globalIdx = list.length;
+          // Color index: if each experiment has 1 Y, each experiment gets a distinct color;
+          // if an experiment has multiple Ys, each Y series gets its own distinct color!
+          const paletteIdx = globalIdx;
+          const palette = getPaletteForIndex(paletteIdx);
+          list.push({
+            seriesId: yObj.id,
+            expId: exp.id,
+            expIdx,
+            yIdxInExp,
+            xKey: exp.xKey,
+            yKey: yObj.yKey,
+            yObj,
+            exp,
+            globalIdx,
+            palette,
+            displayName: (yObj.name || '').trim() || `實驗 ${globalIdx + 1}`
+          });
+        });
+      });
+      return list;
+    }
+
+    // Build ordered column descriptors for tables & paste
+    function getOrderedColumnDescriptors() {
+      const allSeries = getAllPlottableSeries();
+      const isMulti = allSeries.length > 1;
+      const cols = [];
+
+      state.experiments.forEach((exp, expIdx) => {
+        const expPalette = getPaletteForIndex(
+          allSeries.findIndex((s) => s.expId === exp.id)
+        );
+        const isGroupStart = expIdx > 0;
+        const isSharedX = exp.ys.length > 1;
+
+        cols.push({
+          type: 'x',
+          key: exp.xKey,
+          exp,
+          expIdx,
+          isGroupStart,
+          isSharedX,
+          isMulti,
+          palette: expPalette
+        });
+
+        exp.ys.forEach((yObj, yIdxInExp) => {
+          const sInfo = allSeries.find((s) => s.seriesId === yObj.id);
+          cols.push({
+            type: 'y',
+            key: yObj.yKey,
+            exp,
+            expIdx,
+            yObj,
+            yIdxInExp,
+            seriesInfo: sInfo,
+            isGroupStart: false,
+            isMulti,
+            palette: sInfo.palette
+          });
+        });
+      });
+
+      return cols;
+    }
 
     function cloneRows(rows) {
-      return rows.map((r) => ({ x: r.x, y1: r.y1, y2: r.y2 }));
+      return rows.map((r) => ({ ...r }));
     }
 
     function pushUndoSnapshot(snapshotRows) {
@@ -1418,10 +1505,6 @@
 
     const setupThead = document.getElementById('setup-thead');
     const setupTbody = document.getElementById('setup-tbody');
-    const manualHintText = document.getElementById('manual-hint-text');
-
-    const btnToggleSeries2Manual = document.getElementById('btn-toggle-series2-manual');
-    const btnToggleSeries2Sheet = document.getElementById('btn-toggle-series2-sheet');
 
     const tabManualMode = document.getElementById('tab-manual-mode');
     const tabSheetMode = document.getElementById('tab-sheet-mode');
@@ -1443,18 +1526,7 @@
 
     const trendlineBarNotice = document.getElementById('trendline-bar-notice');
     const trendlineControlsWrapper = document.getElementById('trendline-controls-wrapper');
-    const chkTrendline = document.getElementById('chk-trendline');
-    const tagTrendS1 = document.getElementById('tag-trend-s1');
-    const lblTrendS1Name = document.getElementById('lbl-trend-s1-name');
-    const selTrendType1 = document.getElementById('sel-trend-type-1');
-    const polyDegreeGroup1 = document.getElementById('poly-degree-group-1');
-    const inpPolyDegree1 = document.getElementById('inp-poly-degree-1');
-
-    const trendControlsS2 = document.getElementById('trend-controls-s2');
-    const lblTrendS2Name = document.getElementById('lbl-trend-s2-name');
-    const selTrendType2 = document.getElementById('sel-trend-type-2');
-    const polyDegreeGroup2 = document.getElementById('poly-degree-group-2');
-    const inpPolyDegree2 = document.getElementById('inp-poly-degree-2');
+    const trendlineRowsContainer = document.getElementById('trendline-rows-container');
 
     const chkShowEq = document.getElementById('chk-show-eq');
     const chkShowR2 = document.getElementById('chk-show-r2');
@@ -1476,50 +1548,98 @@
       return u ? `${n} (${u})` : n;
     }
 
-    function getSeriesName(num) {
-      if (num === 1) return (state.series1Name || '').trim() || '實驗 1';
-      return (state.series2Name || '').trim() || '實驗 2';
-    }
-
-    function updateSeriesToggleButtons() {
-      const text = state.hasSecondSeries ? '× 移除第 2 組實驗結果' : '+ 新增一組實驗結果';
-      [btnToggleSeries2Manual, btnToggleSeries2Sheet].forEach((btn) => {
-        btn.textContent = text;
-        btn.classList.toggle('btn-series2-outline', !state.hasSecondSeries);
-        btn.classList.toggle('btn-subtle', state.hasSecondSeries);
-      });
-
-      manualHintText.textContent = state.hasSecondSeries
-        ? '提示：已新增第 2 組 Y 軸數據欄，兩組共用左側 X 軸數據（可直接在表頭修改組別名稱，如：水、甘油）。'
-        : '提示：按 Enter 鍵可自動跳至下一格或新增列；點「+ 新增一組實驗結果」可多加一欄共用 X 軸的 Y 數據。';
-    }
-
     function updateAxisTextInHeaders() {
       const xl = formatAxisLabel(xNameInput.value, xUnitInput.value);
       const yl = formatAxisLabel(yNameInput.value, yUnitInput.value);
 
-      const xTitle = document.getElementById('setup-x-axis-text');
-      const y1Title = document.getElementById('setup-y1-axis-text');
-      const y2Title = document.getElementById('setup-y2-axis-text');
+      document.querySelectorAll('.setup-x-axis-label').forEach((el) => {
+        el.textContent = xl ? `X 軸：${xl}` : 'X 軸數據';
+      });
+      document.querySelectorAll('.setup-y-axis-label').forEach((el) => {
+        el.textContent = yl ? `Y 軸：${yl}` : 'Y 軸數據';
+      });
+      document.querySelectorAll('.sheet-x-axis-label').forEach((el) => {
+        el.textContent = xl || 'X 軸（未命名）';
+      });
+      document.querySelectorAll('.sheet-y-axis-label').forEach((el) => {
+        el.textContent = yl || 'Y 軸（未命名）';
+      });
+    }
 
-      if (xTitle) xTitle.textContent = xl ? `X 軸：${xl}` : 'X 軸數據';
-      if (y1Title) y1Title.textContent = yl ? `Y 軸：${yl}` : 'Y 軸數據';
-      if (y2Title) y2Title.textContent = yl ? `Y 軸：${yl}` : 'Y 軸數據';
+    // ================= ADD / REMOVE Y & EXPERIMENTS =================
+    function handleAddYColumn() {
+      const allBefore = getAllPlottableSeries();
+      const nextNum = allBefore.length + 1;
+      const targetExp = state.experiments[state.experiments.length - 1];
+      const newYKey = nextId('y');
+      const newSerId = nextId('ser');
 
-      const sx = document.getElementById('sheet-x-axis-text');
-      const sy1 = document.getElementById('sheet-y1-axis-text');
-      const sy2 = document.getElementById('sheet-y2-axis-text');
+      targetExp.ys.push({
+        id: newSerId,
+        yKey: newYKey,
+        name: `實驗 ${nextNum}`,
+        trendType: 'linear',
+        polyDegree: 3,
+        eqBoxPos: null
+      });
 
-      if (sx) sx.textContent = xl || 'X 軸（未命名）';
-      if (sy1) sy1.textContent = yl || 'Y 軸（未命名）';
-      if (sy2) sy2.textContent = yl || 'Y 軸（未命名）';
+      state.rows.forEach((r) => {
+        if (r[newYKey] === undefined) r[newYKey] = '';
+      });
+
+      renderAllInputViews();
+    }
+
+    function handleAddExperiment() {
+      const allBefore = getAllPlottableSeries();
+      const nextNum = allBefore.length + 1;
+      const newExpId = nextId('exp');
+      const newXKey = nextId('x');
+      const newYKey = nextId('y');
+      const newSerId = nextId('ser');
+
+      state.experiments.push({
+        id: newExpId,
+        xKey: newXKey,
+        ys: [
+          {
+            id: newSerId,
+            yKey: newYKey,
+            name: `實驗 ${nextNum}`,
+            trendType: 'linear',
+            polyDegree: 3,
+            eqBoxPos: null
+          }
+        ]
+      });
+
+      state.rows.forEach((r) => {
+        if (r[newXKey] === undefined) r[newXKey] = '';
+        if (r[newYKey] === undefined) r[newYKey] = '';
+      });
+
+      renderAllInputViews();
+    }
+
+    function handleRemoveYSeries(expId, serId) {
+      const expIdx = state.experiments.findIndex((e) => e.id === expId);
+      if (expIdx === -1) return;
+      const exp = state.experiments[expIdx];
+
+      if (exp.ys.length > 1) {
+        exp.ys = exp.ys.filter((y) => y.id !== serId);
+      } else if (state.experiments.length > 1) {
+        state.experiments.splice(expIdx, 1);
+      }
+      renderAllInputViews();
     }
 
     // ================= SETUP TABLE (MODE A: MANUAL) =================
     function renderSetupTable() {
       const xl = formatAxisLabel(xNameInput.value, xUnitInput.value);
       const yl = formatAxisLabel(yNameInput.value, yUnitInput.value);
-      const dual = state.hasSecondSeries;
+      const cols = getOrderedColumnDescriptors();
+      const isMulti = cols.length > 2;
 
       setupThead.innerHTML = '';
       const headTr = document.createElement('tr');
@@ -1529,79 +1649,90 @@
       thNum.textContent = '#';
       headTr.appendChild(thNum);
 
-      // Column X (Shared when dual)
-      const thX = document.createElement('th');
-      if (dual) thX.className = 'th-shared-x';
-      const xWrap = document.createElement('div');
-      xWrap.style.display = 'flex';
-      xWrap.style.alignItems = 'center';
-      xWrap.style.flexWrap = 'wrap';
-      const spanX = document.createElement('span');
-      spanX.id = 'setup-x-axis-text';
-      spanX.textContent = xl ? `X 軸：${xl}` : 'X 軸數據';
-      xWrap.appendChild(spanX);
-      if (dual) {
-        const badge = document.createElement('span');
-        badge.className = 'shared-badge';
-        badge.textContent = '共用';
-        xWrap.appendChild(badge);
-      }
-      thX.appendChild(xWrap);
-      headTr.appendChild(thX);
+      cols.forEach((col) => {
+        const th = document.createElement('th');
+        if (col.isGroupStart) th.classList.add('group-divider-left');
 
-      // Column Y1
-      const thY1 = document.createElement('th');
-      if (dual) thY1.className = 'th-s1';
-      const divY1 = document.createElement('div');
-      divY1.id = 'setup-y1-axis-text';
-      divY1.textContent = yl ? `Y 軸：${yl}` : 'Y 軸數據';
-      thY1.appendChild(divY1);
+        if (isMulti) {
+          th.style.backgroundColor = col.palette.thBg;
+          th.style.color = col.palette.thColor;
+        }
 
-      if (dual) {
-        const nameRow1 = document.createElement('div');
-        nameRow1.className = 'th-series-name-row';
-        const dot1 = document.createElement('span');
-        dot1.className = 'dot-s1';
-        const inpName1 = document.createElement('input');
-        inpName1.type = 'text';
-        inpName1.className = 'th-series-name-input';
-        inpName1.placeholder = '第 1 組名稱（如：水）';
-        inpName1.value = state.series1Name;
-        inpName1.addEventListener('input', (e) => {
-          state.series1Name = e.target.value;
-        });
-        nameRow1.appendChild(dot1);
-        nameRow1.appendChild(inpName1);
-        thY1.appendChild(nameRow1);
-      }
-      headTr.appendChild(thY1);
+        if (col.type === 'x') {
+          const xWrap = document.createElement('div');
+          xWrap.style.display = 'flex';
+          xWrap.style.alignItems = 'center';
+          xWrap.style.flexWrap = 'wrap';
+          xWrap.style.gap = '4px';
 
-      // Column Y2 (only when dual)
-      if (dual) {
-        const thY2 = document.createElement('th');
-        thY2.className = 'th-s2';
-        const divY2 = document.createElement('div');
-        divY2.id = 'setup-y2-axis-text';
-        divY2.textContent = yl ? `Y 軸：${yl}` : 'Y 軸數據';
-        thY2.appendChild(divY2);
+          const spanX = document.createElement('span');
+          spanX.className = 'setup-x-axis-label';
+          spanX.textContent = xl ? `X 軸：${xl}` : 'X 軸數據';
+          xWrap.appendChild(spanX);
 
-        const nameRow2 = document.createElement('div');
-        nameRow2.className = 'th-series-name-row';
-        const dot2 = document.createElement('span');
-        dot2.className = 'dot-s2';
-        const inpName2 = document.createElement('input');
-        inpName2.type = 'text';
-        inpName2.className = 'th-series-name-input';
-        inpName2.placeholder = '第 2 組名稱（如：甘油）';
-        inpName2.value = state.series2Name;
-        inpName2.addEventListener('input', (e) => {
-          state.series2Name = e.target.value;
-        });
-        nameRow2.appendChild(dot2);
-        nameRow2.appendChild(inpName2);
-        thY2.appendChild(nameRow2);
-        headTr.appendChild(thY2);
-      }
+          if (col.isSharedX) {
+            const badge = document.createElement('span');
+            badge.className = 'shared-badge';
+            badge.textContent = '共用';
+            xWrap.appendChild(badge);
+          } else if (isMulti) {
+            const tag = document.createElement('span');
+            tag.className = 'shared-badge';
+            tag.textContent = `實驗 ${col.expIdx + 1}`;
+            xWrap.appendChild(tag);
+          }
+
+          th.appendChild(xWrap);
+        } else {
+          // Y column
+          const topRow = document.createElement('div');
+          topRow.style.display = 'flex';
+          topRow.style.alignItems = 'center';
+          topRow.style.gap = '6px';
+
+          const spanY = document.createElement('span');
+          spanY.className = 'setup-y-axis-label';
+          spanY.textContent = yl ? `Y 軸：${yl}` : 'Y 軸數據';
+          topRow.appendChild(spanY);
+
+          if (isMulti) {
+            const btnRem = document.createElement('button');
+            btnRem.type = 'button';
+            btnRem.className = 'btn-col-remove';
+            btnRem.textContent = '×';
+            btnRem.title = '移除此組數據欄';
+            btnRem.addEventListener('click', () => {
+              handleRemoveYSeries(col.exp.id, col.yObj.id);
+            });
+            topRow.appendChild(btnRem);
+          }
+          th.appendChild(topRow);
+
+          if (isMulti) {
+            const nameRow = document.createElement('div');
+            nameRow.className = 'th-series-name-row';
+
+            const dot = document.createElement('span');
+            dot.className = 'series-dot';
+            dot.style.backgroundColor = col.palette.color;
+
+            const inpName = document.createElement('input');
+            inpName.type = 'text';
+            inpName.className = 'th-series-name-input';
+            inpName.placeholder = '組別名稱（如：水）';
+            inpName.value = col.yObj.name;
+            inpName.addEventListener('input', (e) => {
+              col.yObj.name = e.target.value;
+            });
+
+            nameRow.appendChild(dot);
+            nameRow.appendChild(inpName);
+            th.appendChild(nameRow);
+          }
+        }
+
+        headTr.appendChild(th);
+      });
 
       const thDel = document.createElement('th');
       thDel.className = 'row-action';
@@ -1620,67 +1751,38 @@
         tdIdx.textContent = idx + 1;
         tr.appendChild(tdIdx);
 
-        // Shared X cell
-        const tdX = document.createElement('td');
-        if (dual) tdX.className = 'td-shared-x';
-        const inpX = document.createElement('input');
-        inpX.type = 'number';
-        inpX.step = 'any';
-        inpX.inputMode = 'decimal';
-        inpX.placeholder = dual ? '共用 X' : '輸入 X';
-        inpX.value = row.x;
-        inpX.dataset.index = idx;
-        inpX.dataset.col = 'x';
-        inpX.addEventListener('input', (e) => {
-          state.rows[idx].x = e.target.value;
-          inpX.classList.remove('input-error');
-        });
-        inpX.addEventListener('keydown', (e) => handleSetupKeydown(e, idx, 'x'));
-        inpX.addEventListener('paste', (e) => handleTablePaste(e, idx, 'x', false));
-        tdX.appendChild(inpX);
-        tr.appendChild(tdX);
+        cols.forEach((col, colPos) => {
+          const td = document.createElement('td');
+          if (col.isGroupStart) td.classList.add('group-divider-left');
 
-        // Y1 cell
-        const tdY1 = document.createElement('td');
-        const inpY1 = document.createElement('input');
-        inpY1.type = 'number';
-        inpY1.step = 'any';
-        inpY1.inputMode = 'decimal';
-        inpY1.placeholder = dual ? '第 1 組 Y' : '輸入 Y';
-        inpY1.value = row.y1;
-        inpY1.dataset.index = idx;
-        inpY1.dataset.col = 'y1';
-        inpY1.addEventListener('input', (e) => {
-          state.rows[idx].y1 = e.target.value;
-          inpY1.classList.remove('input-error');
-        });
-        inpY1.addEventListener('keydown', (e) => handleSetupKeydown(e, idx, 'y1'));
-        inpY1.addEventListener('paste', (e) => handleTablePaste(e, idx, 'y1', false));
-        tdY1.appendChild(inpY1);
-        tr.appendChild(tdY1);
+          if (isMulti) {
+            td.style.backgroundColor = col.palette.tdBg;
+          }
 
-        // Y2 cell (if dual)
-        if (dual) {
-          const tdY2 = document.createElement('td');
-          const inpY2 = document.createElement('input');
-          inpY2.type = 'number';
-          inpY2.step = 'any';
-          inpY2.inputMode = 'decimal';
-          inpY2.placeholder = '第 2 組 Y';
-          inpY2.value = row.y2;
-          inpY2.dataset.index = idx;
-          inpY2.dataset.col = 'y2';
-          inpY2.addEventListener('input', (e) => {
-            state.rows[idx].y2 = e.target.value;
-            inpY2.classList.remove('input-error');
+          const inp = document.createElement('input');
+          inp.type = 'number';
+          inp.step = 'any';
+          inp.inputMode = 'decimal';
+          if (col.type === 'x') {
+            inp.placeholder = col.isSharedX ? '共用 X' : isMulti ? `實驗 ${col.expIdx + 1} X` : '輸入 X';
+          } else {
+            inp.placeholder = isMulti ? `${col.seriesInfo.displayName} Y` : '輸入 Y';
+          }
+          inp.value = row[col.key] !== undefined ? row[col.key] : '';
+          inp.dataset.index = idx;
+          inp.dataset.col = col.key;
+
+          inp.addEventListener('input', (e) => {
+            state.rows[idx][col.key] = e.target.value;
+            inp.classList.remove('input-error');
           });
-          inpY2.addEventListener('keydown', (e) => handleSetupKeydown(e, idx, 'y2'));
-          inpY2.addEventListener('paste', (e) => handleTablePaste(e, idx, 'y2', false));
-          tdY2.appendChild(inpY2);
-          tr.appendChild(tdY2);
-        }
+          inp.addEventListener('keydown', (e) => handleSetupKeydown(e, idx, colPos, cols));
+          inp.addEventListener('paste', (e) => handleTablePaste(e, idx, colPos, false));
 
-        // Delete button
+          td.appendChild(inp);
+          tr.appendChild(td);
+        });
+
         const tdDel = document.createElement('td');
         tdDel.className = 'row-action';
         const btnDel = document.createElement('button');
@@ -1690,7 +1792,7 @@
         btnDel.title = '刪除此列';
         btnDel.addEventListener('click', () => {
           if (state.rows.length <= 2) {
-            state.rows[idx] = { x: '', y1: '', y2: '' };
+            state.rows[idx] = createEmptyRowObj(state.experiments);
           } else {
             state.rows.splice(idx, 1);
           }
@@ -1703,24 +1805,22 @@
       });
     }
 
-    function handleSetupKeydown(e, idx, col) {
+    function handleSetupKeydown(e, idx, colPos, cols) {
       if (e.key !== 'Enter') return;
       e.preventDefault();
-      const dual = state.hasSecondSeries;
 
-      if (col === 'x') {
-        const nextInp = setupTbody.querySelector(`input[data-index="${idx}"][data-col="y1"]`);
-        if (nextInp) nextInp.focus();
-      } else if (col === 'y1' && dual) {
-        const nextInp = setupTbody.querySelector(`input[data-index="${idx}"][data-col="y2"]`);
+      if (colPos + 1 < cols.length) {
+        const nextKey = cols[colPos + 1].key;
+        const nextInp = setupTbody.querySelector(`input[data-index="${idx}"][data-col="${nextKey}"]`);
         if (nextInp) nextInp.focus();
       } else {
         if (idx + 1 >= state.rows.length) {
-          state.rows.push({ x: '', y1: '', y2: '' });
+          state.rows.push(createEmptyRowObj(state.experiments));
           renderAllInputViews();
         }
-        const nextX = setupTbody.querySelector(`input[data-index="${idx + 1}"][data-col="x"]`);
-        if (nextX) nextX.focus();
+        const firstKey = cols[0].key;
+        const nextRowInp = setupTbody.querySelector(`input[data-index="${idx + 1}"][data-col="${firstKey}"]`);
+        if (nextRowInp) nextRowInp.focus();
       }
     }
 
@@ -1728,7 +1828,8 @@
     function renderSheetTable() {
       const xl = formatAxisLabel(xNameInput.value, xUnitInput.value) || 'X 軸（未命名）';
       const yl = formatAxisLabel(yNameInput.value, yUnitInput.value) || 'Y 軸（未命名）';
-      const dual = state.hasSecondSeries;
+      const cols = getOrderedColumnDescriptors();
+      const isMulti = cols.length > 2;
 
       sheetGroupCount.textContent = `目前組數：${state.rows.length} 組`;
       btnSheetTranspose.textContent = state.sheetTransposed
@@ -1747,71 +1848,87 @@
         thCorner.textContent = '組別';
         headTr.appendChild(thCorner);
 
-        const thX = document.createElement('th');
-        thX.className = dual ? 'sheet-axis-header shared-x-header' : 'sheet-axis-header';
-        const spanX = document.createElement('span');
-        spanX.id = 'sheet-x-axis-text';
-        spanX.textContent = xl;
-        thX.appendChild(spanX);
-        if (dual) {
-          const badge = document.createElement('span');
-          badge.className = 'shared-badge';
-          badge.textContent = '共用';
-          thX.appendChild(badge);
-        }
-        headTr.appendChild(thX);
+        cols.forEach((col) => {
+          const th = document.createElement('th');
+          th.className = 'sheet-axis-header';
+          if (col.isGroupStart) th.classList.add('group-divider-left');
+          if (isMulti) {
+            th.style.backgroundColor = col.palette.thBg;
+            th.style.color = col.palette.thColor;
+          }
 
-        const thY1 = document.createElement('th');
-        thY1.className = 'sheet-axis-header';
-        const divY1 = document.createElement('div');
-        divY1.id = 'sheet-y1-axis-text';
-        divY1.textContent = yl;
-        thY1.appendChild(divY1);
+          if (col.type === 'x') {
+            const xWrap = document.createElement('div');
+            xWrap.style.display = 'flex';
+            xWrap.style.alignItems = 'center';
+            xWrap.style.gap = '4px';
 
-        if (dual) {
-          const row1 = document.createElement('div');
-          row1.className = 'th-series-name-row';
-          const dot1 = document.createElement('span');
-          dot1.className = 'dot-s1';
-          const inp1 = document.createElement('input');
-          inp1.type = 'text';
-          inp1.className = 'th-series-name-input';
-          inp1.placeholder = '第 1 組名稱';
-          inp1.value = state.series1Name;
-          inp1.addEventListener('input', (e) => {
-            state.series1Name = e.target.value;
-          });
-          row1.appendChild(dot1);
-          row1.appendChild(inp1);
-          thY1.appendChild(row1);
-        }
-        headTr.appendChild(thY1);
+            const spanX = document.createElement('span');
+            spanX.className = 'sheet-x-axis-label';
+            spanX.textContent = xl;
+            xWrap.appendChild(spanX);
 
-        if (dual) {
-          const thY2 = document.createElement('th');
-          thY2.className = 'sheet-axis-header s2-header';
-          const divY2 = document.createElement('div');
-          divY2.id = 'sheet-y2-axis-text';
-          divY2.textContent = yl;
-          thY2.appendChild(divY2);
+            if (col.isSharedX) {
+              const badge = document.createElement('span');
+              badge.className = 'shared-badge';
+              badge.textContent = '共用';
+              xWrap.appendChild(badge);
+            } else if (isMulti) {
+              const tag = document.createElement('span');
+              tag.className = 'shared-badge';
+              tag.textContent = `實驗 ${col.expIdx + 1}`;
+              xWrap.appendChild(tag);
+            }
+            th.appendChild(xWrap);
+          } else {
+            const topRow = document.createElement('div');
+            topRow.style.display = 'flex';
+            topRow.style.alignItems = 'center';
+            topRow.style.gap = '6px';
 
-          const row2 = document.createElement('div');
-          row2.className = 'th-series-name-row';
-          const dot2 = document.createElement('span');
-          dot2.className = 'dot-s2';
-          const inp2 = document.createElement('input');
-          inp2.type = 'text';
-          inp2.className = 'th-series-name-input';
-          inp2.placeholder = '第 2 組名稱';
-          inp2.value = state.series2Name;
-          inp2.addEventListener('input', (e) => {
-            state.series2Name = e.target.value;
-          });
-          row2.appendChild(dot2);
-          row2.appendChild(inp2);
-          thY2.appendChild(row2);
-          headTr.appendChild(thY2);
-        }
+            const spanY = document.createElement('span');
+            spanY.className = 'sheet-y-axis-label';
+            spanY.textContent = yl;
+            topRow.appendChild(spanY);
+
+            if (isMulti) {
+              const btnRem = document.createElement('button');
+              btnRem.type = 'button';
+              btnRem.className = 'btn-col-remove';
+              btnRem.textContent = '×';
+              btnRem.title = '移除此組數據欄';
+              btnRem.addEventListener('click', () => {
+                handleRemoveYSeries(col.exp.id, col.yObj.id);
+              });
+              topRow.appendChild(btnRem);
+            }
+            th.appendChild(topRow);
+
+            if (isMulti) {
+              const nameRow = document.createElement('div');
+              nameRow.className = 'th-series-name-row';
+
+              const dot = document.createElement('span');
+              dot.className = 'series-dot';
+              dot.style.backgroundColor = col.palette.color;
+
+              const inpName = document.createElement('input');
+              inpName.type = 'text';
+              inpName.className = 'th-series-name-input';
+              inpName.placeholder = '組別名稱';
+              inpName.value = col.yObj.name;
+              inpName.addEventListener('input', (e) => {
+                col.yObj.name = e.target.value;
+              });
+
+              nameRow.appendChild(dot);
+              nameRow.appendChild(inpName);
+              th.appendChild(nameRow);
+            }
+          }
+
+          headTr.appendChild(th);
+        });
 
         thead.appendChild(headTr);
         table.appendChild(thead);
@@ -1825,64 +1942,38 @@
           tdIdx.textContent = idx + 1;
           tr.appendChild(tdIdx);
 
-          const tdX = document.createElement('td');
-          const inpX = document.createElement('input');
-          inpX.type = 'number';
-          inpX.step = 'any';
-          inpX.inputMode = 'decimal';
-          inpX.className = 'sheet-cell-input';
-          inpX.placeholder = idx === 0 ? '貼上或輸入' : '';
-          inpX.value = row.x;
-          inpX.dataset.index = idx;
-          inpX.dataset.col = 'x';
-          inpX.addEventListener('input', (e) => {
-            state.rows[idx].x = e.target.value;
-            inpX.classList.remove('input-error');
-          });
-          inpX.addEventListener('paste', (e) => handleTablePaste(e, idx, 'x', false));
-          tdX.appendChild(inpX);
-          tr.appendChild(tdX);
+          cols.forEach((col, colPos) => {
+            const td = document.createElement('td');
+            if (col.isGroupStart) td.classList.add('group-divider-left');
+            if (isMulti) {
+              td.style.backgroundColor = col.palette.tdBg;
+            }
 
-          const tdY1 = document.createElement('td');
-          const inpY1 = document.createElement('input');
-          inpY1.type = 'number';
-          inpY1.step = 'any';
-          inpY1.inputMode = 'decimal';
-          inpY1.className = 'sheet-cell-input';
-          inpY1.value = row.y1;
-          inpY1.dataset.index = idx;
-          inpY1.dataset.col = 'y1';
-          inpY1.addEventListener('input', (e) => {
-            state.rows[idx].y1 = e.target.value;
-            inpY1.classList.remove('input-error');
-          });
-          inpY1.addEventListener('paste', (e) => handleTablePaste(e, idx, 'y1', false));
-          tdY1.appendChild(inpY1);
-          tr.appendChild(tdY1);
+            const inp = document.createElement('input');
+            inp.type = 'number';
+            inp.step = 'any';
+            inp.inputMode = 'decimal';
+            inp.className = 'sheet-cell-input';
+            inp.placeholder = idx === 0 && colPos === 0 ? '貼上或輸入' : '';
+            inp.value = row[col.key] !== undefined ? row[col.key] : '';
+            inp.dataset.index = idx;
+            inp.dataset.col = col.key;
 
-          if (dual) {
-            const tdY2 = document.createElement('td');
-            const inpY2 = document.createElement('input');
-            inpY2.type = 'number';
-            inpY2.step = 'any';
-            inpY2.inputMode = 'decimal';
-            inpY2.className = 'sheet-cell-input';
-            inpY2.value = row.y2;
-            inpY2.dataset.index = idx;
-            inpY2.dataset.col = 'y2';
-            inpY2.addEventListener('input', (e) => {
-              state.rows[idx].y2 = e.target.value;
-              inpY2.classList.remove('input-error');
+            inp.addEventListener('input', (e) => {
+              state.rows[idx][col.key] = e.target.value;
+              inp.classList.remove('input-error');
             });
-            inpY2.addEventListener('paste', (e) => handleTablePaste(e, idx, 'y2', false));
-            tdY2.appendChild(inpY2);
-            tr.appendChild(tdY2);
-          }
+            inp.addEventListener('paste', (e) => handleTablePaste(e, idx, colPos, false));
+
+            td.appendChild(inp);
+            tr.appendChild(td);
+          });
 
           tbody.appendChild(tr);
         });
         table.appendChild(tbody);
       } else {
+        // Transposed (Horizontal) layout
         const thead = document.createElement('thead');
         const headTr = document.createElement('tr');
 
@@ -1903,76 +1994,113 @@
         table.appendChild(thead);
 
         const tbody = document.createElement('tbody');
-
-        const buildHorizontalRow = (colKey, extraHeaderClass, axisTextId, axisTextVal, hasNameInput, seriesNum) => {
+        cols.forEach((col, colPos) => {
           const tr = document.createElement('tr');
           const th = document.createElement('th');
-          th.className = `sheet-axis-header sticky-col ${extraHeaderClass}`.trim();
-
-          const topLine = document.createElement('div');
-          const spanAxis = document.createElement('span');
-          spanAxis.id = axisTextId;
-          spanAxis.textContent = axisTextVal;
-          topLine.appendChild(spanAxis);
-
-          if (colKey === 'x' && dual) {
-            const badge = document.createElement('span');
-            badge.className = 'shared-badge';
-            badge.textContent = '共用';
-            topLine.appendChild(badge);
+          th.className = 'sheet-axis-header sticky-col';
+          if (isMulti) {
+            th.style.backgroundColor = col.palette.thBg;
+            th.style.color = col.palette.thColor;
           }
-          th.appendChild(topLine);
 
-          if (hasNameInput) {
-            const nameRow = document.createElement('div');
-            nameRow.className = 'th-series-name-row';
-            const dot = document.createElement('span');
-            dot.className = seriesNum === 1 ? 'dot-s1' : 'dot-s2';
-            const inpName = document.createElement('input');
-            inpName.type = 'text';
-            inpName.className = 'th-series-name-input';
-            inpName.value = seriesNum === 1 ? state.series1Name : state.series2Name;
-            inpName.addEventListener('input', (e) => {
-              if (seriesNum === 1) state.series1Name = e.target.value;
-              else state.series2Name = e.target.value;
-            });
-            nameRow.appendChild(dot);
-            nameRow.appendChild(inpName);
-            th.appendChild(nameRow);
+          if (col.type === 'x') {
+            const topLine = document.createElement('div');
+            topLine.style.display = 'flex';
+            topLine.style.alignItems = 'center';
+            topLine.style.gap = '4px';
+
+            const spanX = document.createElement('span');
+            spanX.className = 'sheet-x-axis-label';
+            spanX.textContent = xl;
+            topLine.appendChild(spanX);
+
+            if (col.isSharedX) {
+              const badge = document.createElement('span');
+              badge.className = 'shared-badge';
+              badge.textContent = '共用';
+              topLine.appendChild(badge);
+            } else if (isMulti) {
+              const tag = document.createElement('span');
+              tag.className = 'shared-badge';
+              tag.textContent = `實驗 ${col.expIdx + 1}`;
+              topLine.appendChild(tag);
+            }
+            th.appendChild(topLine);
+          } else {
+            const topLine = document.createElement('div');
+            topLine.style.display = 'flex';
+            topLine.style.alignItems = 'center';
+            topLine.style.gap = '6px';
+
+            const spanY = document.createElement('span');
+            spanY.className = 'sheet-y-axis-label';
+            spanY.textContent = yl;
+            topLine.appendChild(spanY);
+
+            if (isMulti) {
+              const btnRem = document.createElement('button');
+              btnRem.type = 'button';
+              btnRem.className = 'btn-col-remove';
+              btnRem.textContent = '×';
+              btnRem.title = '移除此組數據欄';
+              btnRem.addEventListener('click', () => {
+                handleRemoveYSeries(col.exp.id, col.yObj.id);
+              });
+              topLine.appendChild(btnRem);
+            }
+            th.appendChild(topLine);
+
+            if (isMulti) {
+              const nameRow = document.createElement('div');
+              nameRow.className = 'th-series-name-row';
+
+              const dot = document.createElement('span');
+              dot.className = 'series-dot';
+              dot.style.backgroundColor = col.palette.color;
+
+              const inpName = document.createElement('input');
+              inpName.type = 'text';
+              inpName.className = 'th-series-name-input';
+              inpName.value = col.yObj.name;
+              inpName.addEventListener('input', (e) => {
+                col.yObj.name = e.target.value;
+              });
+
+              nameRow.appendChild(dot);
+              nameRow.appendChild(inpName);
+              th.appendChild(nameRow);
+            }
           }
 
           tr.appendChild(th);
 
           state.rows.forEach((row, idx) => {
             const td = document.createElement('td');
+            if (isMulti) {
+              td.style.backgroundColor = col.palette.tdBg;
+            }
             const inp = document.createElement('input');
             inp.type = 'number';
             inp.step = 'any';
             inp.inputMode = 'decimal';
             inp.className = 'sheet-cell-input';
-            inp.placeholder = idx === 0 && colKey === 'x' ? '貼上或輸入' : '';
-            inp.value = row[colKey];
+            inp.placeholder = idx === 0 && colPos === 0 ? '貼上或輸入' : '';
+            inp.value = row[col.key] !== undefined ? row[col.key] : '';
             inp.dataset.index = idx;
-            inp.dataset.col = colKey;
+            inp.dataset.col = col.key;
+
             inp.addEventListener('input', (e) => {
-              state.rows[idx][colKey] = e.target.value;
+              state.rows[idx][col.key] = e.target.value;
               inp.classList.remove('input-error');
             });
-            inp.addEventListener('paste', (e) => handleTablePaste(e, idx, colKey, true));
+            inp.addEventListener('paste', (e) => handleTablePaste(e, idx, colPos, true));
+
             td.appendChild(inp);
             tr.appendChild(td);
           });
 
-          return tr;
-        };
-
-        tbody.appendChild(
-          buildHorizontalRow('x', dual ? 'shared-x-header' : '', 'sheet-x-axis-text', xl, false, 0)
-        );
-        tbody.appendChild(buildHorizontalRow('y1', '', 'sheet-y1-axis-text', yl, dual, 1));
-        if (dual) {
-          tbody.appendChild(buildHorizontalRow('y2', 's2-header', 'sheet-y2-axis-text', yl, true, 2));
-        }
+          tbody.appendChild(tr);
+        });
 
         table.appendChild(tbody);
       }
@@ -1991,7 +2119,7 @@
       );
     }
 
-    function handleTablePaste(e, startIdx, startCol, isTransposed) {
+    function handleTablePaste(e, startIdx, startColPos, isTransposed) {
       const text = (e.clipboardData || window.clipboardData).getData('text');
       if (!text) return;
 
@@ -2001,12 +2129,11 @@
 
       e.preventDefault();
 
-      const colOrder = state.hasSecondSeries ? ['x', 'y1', 'y2'] : ['x', 'y1'];
-      const startColOffset = Math.max(0, colOrder.indexOf(startCol));
+      const cols = getOrderedColumnDescriptors();
 
       const ensureRowExists = (idx) => {
         while (state.rows.length <= idx) {
-          state.rows.push({ x: '', y1: '', y2: '' });
+          state.rows.push(createEmptyRowObj(state.experiments));
         }
       };
 
@@ -2018,9 +2145,9 @@
 
           ensureRowExists(writeRow);
           parsed.forEach((val, cIdx) => {
-            const targetCol = colOrder[startColOffset + cIdx];
+            const targetCol = cols[startColPos + cIdx];
             if (targetCol && !Number.isNaN(val)) {
-              state.rows[writeRow][targetCol] = String(val);
+              state.rows[writeRow][targetCol.key] = String(val);
             }
           });
           writeRow++;
@@ -2035,9 +2162,9 @@
 
           ensureRowExists(writeGroup);
           colVals.forEach((val, rIdx) => {
-            const targetCol = colOrder[startColOffset + rIdx];
+            const targetCol = cols[startColPos + rIdx];
             if (targetCol && !Number.isNaN(val)) {
-              state.rows[writeGroup][targetCol] = String(val);
+              state.rows[writeGroup][targetCol.key] = String(val);
             }
           });
           writeGroup++;
@@ -2048,7 +2175,6 @@
     }
 
     function renderAllInputViews() {
-      updateSeriesToggleButtons();
       renderSetupTable();
       renderSheetTable();
     }
@@ -2059,17 +2185,10 @@
     yNameInput.addEventListener('input', updateAxisTextInHeaders);
     yUnitInput.addEventListener('input', updateAxisTextInHeaders);
 
-    function toggleSecondSeries() {
-      state.hasSecondSeries = !state.hasSecondSeries;
-      if (state.hasSecondSeries) {
-        if (!state.series1Name.trim()) state.series1Name = '實驗 1';
-        if (!state.series2Name.trim()) state.series2Name = '實驗 2';
-      }
-      renderAllInputViews();
-    }
-
-    btnToggleSeries2Manual.addEventListener('click', toggleSecondSeries);
-    btnToggleSeries2Sheet.addEventListener('click', toggleSecondSeries);
+    document.getElementById('btn-add-y-manual').addEventListener('click', handleAddYColumn);
+    document.getElementById('btn-add-y-sheet').addEventListener('click', handleAddYColumn);
+    document.getElementById('btn-add-exp-manual').addEventListener('click', handleAddExperiment);
+    document.getElementById('btn-add-exp-sheet').addEventListener('click', handleAddExperiment);
 
     document.querySelectorAll('input[name="chart-type"]').forEach((radio) => {
       radio.addEventListener('change', (e) => {
@@ -2102,17 +2221,17 @@
     });
 
     document.getElementById('btn-add-row').addEventListener('click', () => {
-      state.rows.push({ x: '', y1: '', y2: '' });
+      state.rows.push(createEmptyRowObj(state.experiments));
       renderAllInputViews();
     });
 
     document.getElementById('btn-add-5rows').addEventListener('click', () => {
-      for (let i = 0; i < 5; i++) state.rows.push({ x: '', y1: '', y2: '' });
+      for (let i = 0; i < 5; i++) state.rows.push(createEmptyRowObj(state.experiments));
       renderAllInputViews();
     });
 
     document.getElementById('btn-sheet-inc').addEventListener('click', () => {
-      state.rows.push({ x: '', y1: '', y2: '' });
+      state.rows.push(createEmptyRowObj(state.experiments));
       renderAllInputViews();
     });
 
@@ -2128,41 +2247,82 @@
     });
 
     document.getElementById('btn-sheet-clear').addEventListener('click', () => {
-      state.rows = state.rows.map(() => ({ x: '', y1: '', y2: '' }));
+      state.rows = state.rows.map(() => createEmptyRowObj(state.experiments));
       renderAllInputViews();
       setupError.classList.add('hidden');
     });
 
     document.getElementById('btn-load-sample').addEventListener('click', () => {
-      if (!state.hasSecondSeries) {
+      const allSeries = getAllPlottableSeries();
+
+      if (allSeries.length === 1) {
         xNameInput.value = '時間';
         xUnitInput.value = 's';
         yNameInput.value = '位置';
         yUnitInput.value = 'cm';
-        state.rows = [
-          { x: '0.1', y1: '2.1', y2: '' },
-          { x: '0.2', y1: '8.3', y2: '' },
-          { x: '0.3', y1: '18.2', y2: '' },
-          { x: '0.4', y1: '32.6', y2: '' },
-          { x: '0.5', y1: '50.4', y2: '' },
-          { x: '0.6', y1: '72.8', y2: '' }
+        const s0 = allSeries[0];
+        const sample = [
+          ['0.1', '2.1'],
+          ['0.2', '8.3'],
+          ['0.3', '18.2'],
+          ['0.4', '32.6'],
+          ['0.5', '50.4'],
+          ['0.6', '72.8']
         ];
-      } else {
+        state.rows = sample.map(([xv, yv]) => ({
+          [s0.xKey]: xv,
+          [s0.yKey]: yv
+        }));
+      } else if (state.experiments.length === 1 && allSeries.length >= 2) {
+        // Shared X, multiple Ys
         xNameInput.value = '加熱時間';
         xUnitInput.value = 'min';
         yNameInput.value = '溫度';
         yUnitInput.value = '°C';
-        state.series1Name = '水';
-        state.series2Name = '甘油';
-        state.rows = [
-          { x: '0', y1: '25.0', y2: '25.0' },
-          { x: '1', y1: '29.2', y2: '32.4' },
-          { x: '2', y1: '33.1', y2: '39.6' },
-          { x: '3', y1: '37.4', y2: '47.1' },
-          { x: '4', y1: '41.3', y2: '54.2' },
-          { x: '5', y1: '45.5', y2: '61.8' }
-        ];
+        allSeries[0].yObj.name = '水';
+        allSeries[1].yObj.name = '甘油';
+
+        const xs = ['0', '1', '2', '3', '4', '5'];
+        const y1s = ['25.0', '29.2', '33.1', '37.4', '41.3', '45.5'];
+        const y2s = ['25.0', '32.4', '39.6', '47.1', '54.2', '61.8'];
+        state.rows = xs.map((xv, i) => {
+          const r = createEmptyRowObj(state.experiments);
+          r[allSeries[0].xKey] = xv;
+          r[allSeries[0].yKey] = y1s[i];
+          r[allSeries[1].yKey] = y2s[i];
+          allSeries.slice(2).forEach((s, extraIdx) => {
+            r[s.yKey] = String(25 + (extraIdx + 3) * 5 * i);
+          });
+          return r;
+        });
+      } else {
+        // Multiple independent experiments (each has own X and Y)
+        xNameInput.value = '加熱時間';
+        xUnitInput.value = 'min';
+        yNameInput.value = '溫度';
+        yUnitInput.value = '°C';
+        allSeries[0].yObj.name = '水';
+        allSeries[1].yObj.name = '甘油';
+
+        const x1s = ['0', '1.2', '2.4', '3.6', '4.9', '6.1'];
+        const y1s = ['25.0', '30.0', '35.0', '40.0', '45.0', '50.0'];
+        const x2s = ['0', '0.8', '1.5', '2.3', '3.1', '3.9'];
+        const y2s = ['25.0', '30.5', '35.8', '41.2', '46.5', '52.0'];
+
+        state.rows = x1s.map((_, i) => {
+          const r = createEmptyRowObj(state.experiments);
+          r[allSeries[0].xKey] = x1s[i];
+          r[allSeries[0].yKey] = y1s[i];
+          r[allSeries[1].xKey] = x2s[i];
+          r[allSeries[1].yKey] = y2s[i];
+          allSeries.slice(2).forEach((s, extraIdx) => {
+            r[s.xKey] = String(i * 1.0);
+            r[s.yKey] = String(25 + (extraIdx + 6) * i);
+          });
+          return r;
+        });
       }
+
       renderAllInputViews();
       setupError.classList.add('hidden');
     });
@@ -2172,7 +2332,7 @@
       xUnitInput.value = '';
       yNameInput.value = '';
       yUnitInput.value = '';
-      state.rows = createEmptyRows(5);
+      state.rows = Array.from({ length: 5 }, () => createEmptyRowObj(state.experiments));
       renderAllInputViews();
       setupError.classList.add('hidden');
     });
@@ -2187,74 +2347,64 @@
         return;
       }
 
-      const dual = state.hasSecondSeries;
+      const cols = getOrderedColumnDescriptors();
+      const allSeries = getAllPlottableSeries();
       const validRows = [];
       let hasPartialError = false;
-      let count1 = 0;
-      let count2 = 0;
+      const seriesValidCounts = new Map(allSeries.map((s) => [s.seriesId, 0]));
 
       state.rows.forEach((r, idx) => {
-        const xs = String(r.x).trim();
-        const y1s = String(r.y1).trim();
-        const y2s = dual ? String(r.y2).trim() : '';
-
-        if (xs === '' && y1s === '' && y2s === '') return;
-
-        const xn = Number(xs);
-        const y1n = Number(y1s);
-        const y2n = Number(y2s);
+        // Check if entire row is empty
+        const isRowEmpty = cols.every((c) => String(r[c.key] ?? '').trim() === '');
+        if (isRowEmpty) return;
 
         let rowInvalid = false;
 
-        if (xs === '' || Number.isNaN(xn)) {
-          rowInvalid = true;
-          document.querySelectorAll(`input[data-index="${idx}"][data-col="x"]`).forEach((el) => {
-            el.classList.add('input-error');
-          });
-        }
+        // Validate every non-empty cell is a valid finite number
+        cols.forEach((c) => {
+          const raw = String(r[c.key] ?? '').trim();
+          if (raw !== '' && (Number.isNaN(Number(raw)) || !Number.isFinite(Number(raw)))) {
+            rowInvalid = true;
+            document.querySelectorAll(`input[data-index="${idx}"][data-col="${c.key}"]`).forEach((el) => {
+              el.classList.add('input-error');
+            });
+          }
+        });
 
-        if (!dual) {
-          if (y1s === '' || Number.isNaN(y1n)) {
+        // Within each experiment, if any Y is entered, its paired X must be entered; if X is entered, at least one Y in that experiment must be entered
+        state.experiments.forEach((exp) => {
+          const xRaw = String(r[exp.xKey] ?? '').trim();
+          const anyYFilled = exp.ys.some((yObj) => String(r[yObj.yKey] ?? '').trim() !== '');
+
+          if (anyYFilled && xRaw === '') {
             rowInvalid = true;
-            document.querySelectorAll(`input[data-index="${idx}"][data-col="y1"]`).forEach((el) => {
+            document.querySelectorAll(`input[data-index="${idx}"][data-col="${exp.xKey}"]`).forEach((el) => {
               el.classList.add('input-error');
             });
-          } else if (!rowInvalid) {
-            count1++;
-          }
-        } else {
-          if (y1s === '' && y2s === '') {
+          } else if (xRaw !== '' && !anyYFilled) {
             rowInvalid = true;
-            document.querySelectorAll(`input[data-index="${idx}"][data-col="y1"]`).forEach((el) => {
-              el.classList.add('input-error');
-            });
-            document.querySelectorAll(`input[data-index="${idx}"][data-col="y2"]`).forEach((el) => {
-              el.classList.add('input-error');
-            });
-          } else {
-            if (y1s !== '' && Number.isNaN(y1n)) {
-              rowInvalid = true;
-              document.querySelectorAll(`input[data-index="${idx}"][data-col="y1"]`).forEach((el) => {
+            exp.ys.forEach((yObj) => {
+              document.querySelectorAll(`input[data-index="${idx}"][data-col="${yObj.yKey}"]`).forEach((el) => {
                 el.classList.add('input-error');
               });
-            }
-            if (y2s !== '' && Number.isNaN(y2n)) {
-              rowInvalid = true;
-              document.querySelectorAll(`input[data-index="${idx}"][data-col="y2"]`).forEach((el) => {
-                el.classList.add('input-error');
-              });
-            }
-            if (!rowInvalid) {
-              if (y1s !== '') count1++;
-              if (y2s !== '') count2++;
-            }
+            });
           }
-        }
+        });
 
         if (rowInvalid) {
           hasPartialError = true;
         } else {
-          validRows.push({ x: xs, y1: y1s, y2: y2s });
+          const cleanedRow = {};
+          cols.forEach((c) => {
+            cleanedRow[c.key] = String(r[c.key] ?? '').trim();
+          });
+          validRows.push(cleanedRow);
+
+          allSeries.forEach((s) => {
+            if (cleanedRow[s.xKey] !== '' && cleanedRow[s.yKey] !== '') {
+              seriesValidCounts.set(s.seriesId, seriesValidCounts.get(s.seriesId) + 1);
+            }
+          });
         }
       });
 
@@ -2263,24 +2413,21 @@
         return;
       }
 
-      if (!dual && count1 < 2) {
-        showSetupError('請至少輸入 2 組完整的 (X, Y) 實驗數據。');
-        return;
-      }
-
-      if (dual && (count1 < 2 || count2 < 2)) {
-        showSetupError(
-          `「${getSeriesName(1)}」與「${getSeriesName(2)}」兩組各自至少須有 2 筆有效的 (X, Y) 數據。`
-        );
-        return;
+      for (const s of allSeries) {
+        if ((seriesValidCounts.get(s.seriesId) || 0) < 2) {
+          showSetupError(
+            allSeries.length === 1
+              ? '請至少輸入 2 組完整的 (X, Y) 實驗數據。'
+              : `「${s.displayName}」至少須輸入 2 組完整的 (X, Y) 實驗數據。`
+          );
+          return;
+        }
       }
 
       state.xName = xName;
       state.xUnit = xUnitInput.value.trim();
       state.yName = yName;
       state.yUnit = yUnitInput.value.trim();
-      state.series1Name = getSeriesName(1);
-      state.series2Name = getSeriesName(2);
       state.rows = validRows;
 
       enterAnalysisWorkspace();
@@ -2650,7 +2797,7 @@
         seriesTitle,
         accentColor,
         regResult,
-        posKey,
+        yObj,
         defaultPos,
         isDragging
       } = options;
@@ -2715,8 +2862,8 @@
       const boxW = Math.ceil(maxTextW + padLeft + padRight);
       const boxH = Math.ceil(richLines.length * lineHeight + padY * 2 - 4);
 
-      if (!state[posKey]) {
-        state[posKey] = { x: defaultPos.x, y: defaultPos.y };
+      if (!yObj.eqBoxPos) {
+        yObj.eqBoxPos = { x: defaultPos.x, y: defaultPos.y };
       }
 
       const minX = 6;
@@ -2724,9 +2871,9 @@
       const maxX = Math.max(minX, chart.width - boxW - 6);
       const maxY = Math.max(minY, chart.height - boxH - 6);
 
-      const boxX = Math.min(Math.max(state[posKey].x, minX), maxX);
-      const boxY = Math.min(Math.max(state[posKey].y, minY), maxY);
-      state[posKey] = { x: boxX, y: boxY };
+      const boxX = Math.min(Math.max(yObj.eqBoxPos.x, minX), maxX);
+      const boxY = Math.min(Math.max(yObj.eqBoxPos.y, minY), maxY);
+      yObj.eqBoxPos = { x: boxX, y: boxY };
       const rect = { x: boxX, y: boxY, w: boxW, h: boxH };
 
       ctx.shadowColor = isDragging ? 'rgba(29, 78, 216, 0.24)' : 'rgba(15, 23, 42, 0.08)';
@@ -2805,8 +2952,7 @@
     const equationBoxesPlugin = {
       id: 'draggableEquationBoxes',
       afterDraw: (chart) => {
-        eqBoxRect1 = null;
-        eqBoxRect2 = null;
+        eqBoxRects.clear();
 
         if (state.chartType !== 'scatter' || !state.showTrendline) {
           return;
@@ -2815,38 +2961,33 @@
         const { chartArea } = chart;
         if (!chartArea) return;
 
-        const default1 = {
-          x: Math.round(chartArea.left + 16),
-          y: Math.round(chartArea.top + 14)
-        };
+        const allSeries = getAllPlottableSeries();
+        const isMulti = allSeries.length > 1;
+        let nextDefaultY = Math.round(chartArea.top + 14);
 
-        eqBoxRect1 = drawSingleEquationBox(chart, {
-          seriesTitle: state.hasSecondSeries ? getSeriesName(1) : null,
-          accentColor: '#1d4ed8',
-          regResult: lastRegResult1,
-          posKey: 'eqBoxPos1',
-          defaultPos: default1,
-          isDragging: draggingBoxIndex === 1
-        });
+        allSeries.forEach((s) => {
+          const reg = lastRegResults.get(s.seriesId);
+          if (!reg) return;
 
-        if (state.hasSecondSeries) {
-          const default2Y = eqBoxRect1
-            ? eqBoxRect1.y + eqBoxRect1.h + 10
-            : Math.round(chartArea.top + 96);
-          const default2 = {
+          const defaultPos = {
             x: Math.round(chartArea.left + 16),
-            y: default2Y
+            y: nextDefaultY
           };
 
-          eqBoxRect2 = drawSingleEquationBox(chart, {
-            seriesTitle: getSeriesName(2),
-            accentColor: '#059669',
-            regResult: lastRegResult2,
-            posKey: 'eqBoxPos2',
-            defaultPos: default2,
-            isDragging: draggingBoxIndex === 2
+          const rect = drawSingleEquationBox(chart, {
+            seriesTitle: isMulti ? s.displayName : null,
+            accentColor: s.palette.color,
+            regResult: reg,
+            yObj: s.yObj,
+            defaultPos,
+            isDragging: draggingSeriesId === s.seriesId
           });
-        }
+
+          if (rect) {
+            eqBoxRects.set(s.seriesId, rect);
+            nextDefaultY = rect.y + rect.h + 10;
+          }
+        });
       }
     };
 
@@ -2870,17 +3011,21 @@
     }
 
     function hitTestEquationBoxes(pt, pad = 8) {
-      if (isPointInRect(pt, eqBoxRect2, pad)) return 2;
-      if (isPointInRect(pt, eqBoxRect1, pad)) return 1;
-      return 0;
+      const entries = Array.from(eqBoxRects.entries());
+      // Check in reverse draw order so top-most overlapping box is grabbed first
+      for (let i = entries.length - 1; i >= 0; i--) {
+        const [seriesId, rect] = entries[i];
+        if (isPointInRect(pt, rect, pad)) return seriesId;
+      }
+      return null;
     }
 
     mainCanvas.addEventListener('pointerdown', (e) => {
       const pt = getCanvasPoint(e.clientX, e.clientY);
-      const hit = hitTestEquationBoxes(pt, 8);
-      if (hit !== 0) {
-        draggingBoxIndex = hit;
-        const targetRect = hit === 1 ? eqBoxRect1 : eqBoxRect2;
+      const hitId = hitTestEquationBoxes(pt, 8);
+      if (hitId) {
+        draggingSeriesId = hitId;
+        const targetRect = eqBoxRects.get(hitId);
         dragOffset = {
           x: pt.x - targetRect.x,
           y: pt.y - targetRect.y
@@ -2898,23 +3043,26 @@
 
     mainCanvas.addEventListener('pointermove', (e) => {
       const pt = getCanvasPoint(e.clientX, e.clientY);
-      if (draggingBoxIndex !== 0) {
-        const posKey = draggingBoxIndex === 1 ? 'eqBoxPos1' : 'eqBoxPos2';
-        state[posKey] = {
-          x: pt.x - dragOffset.x,
-          y: pt.y - dragOffset.y
-        };
+      if (draggingSeriesId) {
+        const allSeries = getAllPlottableSeries();
+        const targetSeries = allSeries.find((s) => s.seriesId === draggingSeriesId);
+        if (targetSeries) {
+          targetSeries.yObj.eqBoxPos = {
+            x: pt.x - dragOffset.x,
+            y: pt.y - dragOffset.y
+          };
+        }
         e.preventDefault();
         if (chartInstance) chartInstance.draw();
       } else {
-        const hoverHit = hitTestEquationBoxes(pt, 4);
-        mainCanvas.style.cursor = hoverHit !== 0 ? 'grab' : 'default';
+        const hoverId = hitTestEquationBoxes(pt, 4);
+        mainCanvas.style.cursor = hoverId ? 'grab' : 'default';
       }
     });
 
     function stopDraggingBox(e) {
-      if (draggingBoxIndex === 0) return;
-      draggingBoxIndex = 0;
+      if (!draggingSeriesId) return;
+      draggingSeriesId = null;
       mainCanvas.style.cursor = 'default';
       if (e && e.pointerId !== undefined && mainCanvas.releasePointerCapture) {
         try {
@@ -2933,7 +3081,7 @@
         if (e.touches.length !== 1) return;
         const t = e.touches[0];
         const pt = getCanvasPoint(t.clientX, t.clientY);
-        if (hitTestEquationBoxes(pt, 10) !== 0) {
+        if (hitTestEquationBoxes(pt, 10)) {
           e.preventDefault();
         }
       },
@@ -2943,7 +3091,7 @@
     mainCanvas.addEventListener(
       'touchmove',
       (e) => {
-        if (draggingBoxIndex !== 0) {
+        if (draggingSeriesId) {
           e.preventDefault();
         }
       },
@@ -2952,21 +3100,125 @@
 
     // ================= ANALYSIS WORKSPACE =================
     function syncHeaderNamesAcrossWorkspace() {
-      const dual = state.hasSecondSeries;
-      const s1 = getSeriesName(1);
-      const s2 = getSeriesName(2);
+      const allSeries = getAllPlottableSeries();
+      const isMulti = allSeries.length > 1;
 
-      headerChartTitle.textContent = dual
-        ? `${s1}與${s2} — ${state.yName} vs. ${state.xName}`
+      headerChartTitle.textContent = isMulti
+        ? `${allSeries.map((s) => s.displayName).join('、')} — ${state.yName} vs. ${state.xName}`
         : `${state.yName} vs. ${state.xName}`;
 
-      lblTrendS1Name.textContent = s1;
-      lblTrendS2Name.textContent = s2;
+      // Sync trendline tags
+      allSeries.forEach((s) => {
+        const tagText = document.getElementById(`trend-tag-text-${s.seriesId}`);
+        if (tagText) tagText.textContent = s.displayName;
+      });
 
       xNameInput.value = state.xName;
       xUnitInput.value = state.xUnit;
       yNameInput.value = state.yName;
       yUnitInput.value = state.yUnit;
+    }
+
+    function renderTrendlineControlRows() {
+      const allSeries = getAllPlottableSeries();
+      const isMulti = allSeries.length > 1;
+      trendlineRowsContainer.innerHTML = '';
+
+      allSeries.forEach((s, idx) => {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'trend-controls';
+
+        if (idx === 0) {
+          const chkLabel = document.createElement('label');
+          chkLabel.className = 'checkbox-label';
+          const chk = document.createElement('input');
+          chk.type = 'checkbox';
+          chk.id = 'chk-trendline';
+          chk.checked = state.showTrendline;
+          chk.addEventListener('change', (e) => {
+            state.showTrendline = e.target.checked;
+            syncTrendlineControlStates();
+            updateChartAndStats();
+          });
+          const span = document.createElement('span');
+          span.textContent = '趨勢線';
+          chkLabel.appendChild(chk);
+          chkLabel.appendChild(span);
+          rowDiv.appendChild(chkLabel);
+        }
+
+        if (isMulti) {
+          const tag = document.createElement('span');
+          tag.className = 'series-trend-tag';
+          tag.style.backgroundColor = s.palette.tagBg;
+          tag.style.color = s.palette.tagColor;
+          if (idx > 0) tag.style.marginLeft = '84px';
+
+          const dot = document.createElement('span');
+          dot.className = 'series-dot';
+          dot.style.backgroundColor = s.palette.color;
+
+          const nameSpan = document.createElement('span');
+          nameSpan.id = `trend-tag-text-${s.seriesId}`;
+          nameSpan.textContent = s.displayName;
+
+          tag.appendChild(dot);
+          tag.appendChild(nameSpan);
+          rowDiv.appendChild(tag);
+        }
+
+        const sel = document.createElement('select');
+        sel.className = 'trend-select-inline trend-type-select';
+        sel.setAttribute('aria-label', `${s.displayName} 趨勢線種類`);
+        [
+          ['linear', '直線'],
+          ['parabola', '拋物線'],
+          ['polynomial', '多項式'],
+          ['exponential', '指數'],
+          ['logarithmic', '對數']
+        ].forEach(([val, label]) => {
+          const opt = document.createElement('option');
+          opt.value = val;
+          opt.textContent = label;
+          if (s.yObj.trendType === val) opt.selected = true;
+          sel.appendChild(opt);
+        });
+
+        const degGroup = document.createElement('span');
+        degGroup.className = 'degree-group';
+        if (s.yObj.trendType !== 'polynomial') degGroup.classList.add('hidden');
+
+        const degLbl = document.createElement('label');
+        degLbl.style.margin = '0';
+        degLbl.textContent = '次方：';
+
+        const degInp = document.createElement('input');
+        degInp.type = 'number';
+        degInp.className = 'degree-input trend-degree-input';
+        degInp.min = '1';
+        degInp.max = '15';
+        degInp.step = '1';
+        degInp.inputMode = 'numeric';
+        degInp.value = String(s.yObj.polyDegree);
+
+        sel.addEventListener('change', (e) => {
+          s.yObj.trendType = e.target.value;
+          degGroup.classList.toggle('hidden', s.yObj.trendType !== 'polynomial');
+          updateChartAndStats();
+        });
+
+        degInp.addEventListener('input', (e) => {
+          s.yObj.polyDegree = Number(e.target.value);
+          updateChartAndStats();
+        });
+
+        degGroup.appendChild(degLbl);
+        degGroup.appendChild(degInp);
+
+        rowDiv.appendChild(sel);
+        rowDiv.appendChild(degGroup);
+        trendlineRowsContainer.appendChild(rowDiv);
+      });
     }
 
     function enterAnalysisWorkspace() {
@@ -2978,29 +3230,20 @@
       setupScreen.classList.add('hidden');
       analysisScreen.classList.remove('hidden');
 
-      const dual = state.hasSecondSeries;
+      const allSeries = getAllPlottableSeries();
+      const isMulti = allSeries.length > 1;
       headerChartType.textContent = state.chartType === 'scatter' ? '散布圖' : '長條圖';
 
       const isBar = state.chartType === 'bar';
       trendlineBarNotice.classList.toggle('hidden', !isBar);
       trendlineControlsWrapper.classList.toggle('hidden', isBar);
 
-      tagTrendS1.classList.toggle('hidden', !dual);
-      trendControlsS2.classList.toggle('hidden', !dual);
-
-      chkTrendline.checked = state.showTrendline;
-      selTrendType1.value = state.trendType1;
-      inpPolyDegree1.value = String(state.polyDegree1);
-      polyDegreeGroup1.classList.toggle('hidden', state.trendType1 !== 'polynomial');
-
-      selTrendType2.value = state.trendType2;
-      inpPolyDegree2.value = String(state.polyDegree2);
-      polyDegreeGroup2.classList.toggle('hidden', state.trendType2 !== 'polynomial');
+      renderTrendlineControlRows();
 
       chkShowEq.checked = state.showEquation;
       chkShowR2.checked = state.showR2;
-      dragTipText.textContent = dual
-        ? '提示：兩組數據各有獨立的方程式方框，可用手指或滑鼠分別拖曳調整位置，避免遮擋數據點。'
+      dragTipText.textContent = isMulti
+        ? '提示：各組數據皆有獨立的方程式方框，可用手指或滑鼠分別拖曳調整位置，避免遮擋數據點。'
         : '提示：可直接用手指或滑鼠拖曳圖表上的方程式方框，調整位置避免遮擋數據點。';
 
       syncHeaderNamesAcrossWorkspace();
@@ -3011,10 +3254,9 @@
 
     function syncTrendlineControlStates() {
       const enabled = state.showTrendline;
-      selTrendType1.disabled = !enabled;
-      inpPolyDegree1.disabled = !enabled;
-      selTrendType2.disabled = !enabled;
-      inpPolyDegree2.disabled = !enabled;
+      document.querySelectorAll('.trend-type-select, .trend-degree-input').forEach((el) => {
+        el.disabled = !enabled;
+      });
       chkShowEq.disabled = !enabled;
       chkShowR2.disabled = !enabled;
       btnResetEqPos.disabled = !enabled;
@@ -3090,7 +3332,8 @@
     function renderLiveTableHeader() {
       const xLabel = formatAxisLabel(state.xName, state.xUnit);
       const yLabel = formatAxisLabel(state.yName, state.yUnit);
-      const dual = state.hasSecondSeries;
+      const cols = getOrderedColumnDescriptors();
+      const isMulti = cols.length > 2;
 
       liveThead.innerHTML = '';
       const headTr = document.createElement('tr');
@@ -3100,135 +3343,106 @@
       thNum.textContent = '#';
       headTr.appendChild(thNum);
 
-      // X Column Header
-      const thX = document.createElement('th');
-      if (dual) thX.className = 'th-shared-x';
-
-      if (state.editingAxisInLive === 'x') {
-        thX.appendChild(buildLiveAxisEditor('x'));
-      } else {
-        const xRow = document.createElement('div');
-        xRow.style.display = 'flex';
-        xRow.style.alignItems = 'center';
-        xRow.style.flexWrap = 'wrap';
-        xRow.style.gap = '4px';
-
-        const editBtnX = document.createElement('span');
-        editBtnX.className = 'live-axis-edit-btn';
-        editBtnX.title = '點擊修改 X 軸物理量與單位';
-        editBtnX.innerHTML = `<span>${xLabel}</span><span class="edit-pencil-icon">✎</span>`;
-        editBtnX.addEventListener('click', () => {
-          state.editingAxisInLive = 'x';
-          renderLiveTableHeader();
-        });
-        xRow.appendChild(editBtnX);
-
-        if (dual) {
-          const badge = document.createElement('span');
-          badge.className = 'shared-badge';
-          badge.textContent = '共用';
-          xRow.appendChild(badge);
+      cols.forEach((col) => {
+        const th = document.createElement('th');
+        if (col.isGroupStart) th.classList.add('group-divider-left');
+        if (isMulti) {
+          th.style.backgroundColor = col.palette.thBg;
+          th.style.color = col.palette.thColor;
         }
-        thX.appendChild(xRow);
-      }
-      headTr.appendChild(thX);
 
-      // Y1 Column Header
-      const thY1 = document.createElement('th');
-      if (!dual) {
-        if (state.editingAxisInLive === 'y') {
-          thY1.appendChild(buildLiveAxisEditor('y'));
+        if (col.type === 'x') {
+          if (state.editingAxisInLive === 'x') {
+            th.appendChild(buildLiveAxisEditor('x'));
+          } else {
+            const xRow = document.createElement('div');
+            xRow.style.display = 'flex';
+            xRow.style.alignItems = 'center';
+            xRow.style.flexWrap = 'wrap';
+            xRow.style.gap = '4px';
+
+            const editBtnX = document.createElement('span');
+            editBtnX.className = 'live-axis-edit-btn';
+            editBtnX.title = '點擊修改 X 軸物理量與單位';
+            editBtnX.innerHTML = `<span>${xLabel}</span><span class="edit-pencil-icon">✎</span>`;
+            editBtnX.addEventListener('click', () => {
+              state.editingAxisInLive = 'x';
+              renderLiveTableHeader();
+            });
+            xRow.appendChild(editBtnX);
+
+            if (col.isSharedX) {
+              const badge = document.createElement('span');
+              badge.className = 'shared-badge';
+              badge.textContent = '共用';
+              xRow.appendChild(badge);
+            } else if (isMulti) {
+              const tag = document.createElement('span');
+              tag.className = 'shared-badge';
+              tag.textContent = `實驗 ${col.expIdx + 1}`;
+              xRow.appendChild(tag);
+            }
+            th.appendChild(xRow);
+          }
         } else {
-          const editBtnY = document.createElement('span');
-          editBtnY.className = 'live-axis-edit-btn';
-          editBtnY.title = '點擊修改 Y 軸物理量與單位';
-          editBtnY.innerHTML = `<span>${yLabel}</span><span class="edit-pencil-icon">✎</span>`;
-          editBtnY.addEventListener('click', () => {
-            state.editingAxisInLive = 'y';
-            renderLiveTableHeader();
-          });
-          thY1.appendChild(editBtnY);
+          if (!isMulti) {
+            if (state.editingAxisInLive === 'y') {
+              th.appendChild(buildLiveAxisEditor('y'));
+            } else {
+              const editBtnY = document.createElement('span');
+              editBtnY.className = 'live-axis-edit-btn';
+              editBtnY.title = '點擊修改 Y 軸物理量與單位';
+              editBtnY.innerHTML = `<span>${yLabel}</span><span class="edit-pencil-icon">✎</span>`;
+              editBtnY.addEventListener('click', () => {
+                state.editingAxisInLive = 'y';
+                renderLiveTableHeader();
+              });
+              th.appendChild(editBtnY);
+            }
+          } else {
+            const sRow = document.createElement('div');
+            sRow.className = 'live-series-name-row';
+            const dot = document.createElement('span');
+            dot.className = 'series-dot';
+            dot.style.backgroundColor = col.palette.color;
+
+            const inpS = document.createElement('input');
+            inpS.type = 'text';
+            inpS.className = 'live-series-name-input';
+            inpS.placeholder = '組別名稱';
+            inpS.title = '修改組別名稱';
+            inpS.value = col.yObj.name;
+            inpS.addEventListener('input', (e) => {
+              col.yObj.name = e.target.value;
+              syncHeaderNamesAcrossWorkspace();
+              updateChartAndStats();
+            });
+
+            sRow.appendChild(dot);
+            sRow.appendChild(inpS);
+            th.appendChild(sRow);
+
+            const subY = document.createElement('div');
+            subY.className = 'live-sub-axis-label';
+            if (state.editingAxisInLive === 'y') {
+              subY.appendChild(buildLiveAxisEditor('y'));
+            } else {
+              const editBtnY = document.createElement('span');
+              editBtnY.className = 'live-axis-edit-btn';
+              editBtnY.title = '點擊修改 Y 軸物理量與單位';
+              editBtnY.innerHTML = `<span>${yLabel}</span><span class="edit-pencil-icon">✎</span>`;
+              editBtnY.addEventListener('click', () => {
+                state.editingAxisInLive = 'y';
+                renderLiveTableHeader();
+              });
+              subY.appendChild(editBtnY);
+            }
+            th.appendChild(subY);
+          }
         }
-      } else {
-        thY1.className = 'th-s1';
 
-        const s1Row = document.createElement('div');
-        s1Row.className = 'live-series-name-row';
-        const dot1 = document.createElement('span');
-        dot1.className = 'dot-s1';
-        const inpS1 = document.createElement('input');
-        inpS1.type = 'text';
-        inpS1.className = 'live-series-name-input';
-        inpS1.placeholder = '第 1 組名稱';
-        inpS1.title = '修改第 1 組數據名稱';
-        inpS1.value = state.series1Name;
-        inpS1.addEventListener('input', (e) => {
-          state.series1Name = e.target.value;
-          syncHeaderNamesAcrossWorkspace();
-          updateChartAndStats();
-        });
-        s1Row.appendChild(dot1);
-        s1Row.appendChild(inpS1);
-        thY1.appendChild(s1Row);
-
-        const subY1 = document.createElement('div');
-        subY1.className = 'live-sub-axis-label';
-        if (state.editingAxisInLive === 'y') {
-          subY1.appendChild(buildLiveAxisEditor('y'));
-        } else {
-          const editBtnY1 = document.createElement('span');
-          editBtnY1.className = 'live-axis-edit-btn';
-          editBtnY1.title = '點擊修改 Y 軸物理量與單位';
-          editBtnY1.innerHTML = `<span>${yLabel}</span><span class="edit-pencil-icon">✎</span>`;
-          editBtnY1.addEventListener('click', () => {
-            state.editingAxisInLive = 'y';
-            renderLiveTableHeader();
-          });
-          subY1.appendChild(editBtnY1);
-        }
-        thY1.appendChild(subY1);
-      }
-      headTr.appendChild(thY1);
-
-      // Y2 Column Header (only when dual)
-      if (dual) {
-        const thY2 = document.createElement('th');
-        thY2.className = 'th-s2';
-
-        const s2Row = document.createElement('div');
-        s2Row.className = 'live-series-name-row';
-        const dot2 = document.createElement('span');
-        dot2.className = 'dot-s2';
-        const inpS2 = document.createElement('input');
-        inpS2.type = 'text';
-        inpS2.className = 'live-series-name-input';
-        inpS2.placeholder = '第 2 組名稱';
-        inpS2.title = '修改第 2 組數據名稱';
-        inpS2.value = state.series2Name;
-        inpS2.addEventListener('input', (e) => {
-          state.series2Name = e.target.value;
-          syncHeaderNamesAcrossWorkspace();
-          updateChartAndStats();
-        });
-        s2Row.appendChild(dot2);
-        s2Row.appendChild(inpS2);
-        thY2.appendChild(s2Row);
-
-        const subY2 = document.createElement('div');
-        subY2.className = 'live-sub-axis-label';
-        const editBtnY2 = document.createElement('span');
-        editBtnY2.className = 'live-axis-edit-btn';
-        editBtnY2.title = '點擊修改 Y 軸物理量與單位';
-        editBtnY2.innerHTML = `<span>${yLabel}</span><span class="edit-pencil-icon">✎</span>`;
-        editBtnY2.addEventListener('click', () => {
-          state.editingAxisInLive = 'y';
-          renderLiveTableHeader();
-        });
-        subY2.appendChild(editBtnY2);
-        thY2.appendChild(subY2);
-
-        headTr.appendChild(thY2);
-      }
+        headTr.appendChild(th);
+      });
 
       const thDel = document.createElement('th');
       thDel.className = 'row-action';
@@ -3240,7 +3454,8 @@
 
     function renderLiveTable() {
       renderLiveTableHeader();
-      const dual = state.hasSecondSeries;
+      const cols = getOrderedColumnDescriptors();
+      const isMulti = cols.length > 2;
 
       liveTbody.innerHTML = '';
       state.rows.forEach((row, idx) => {
@@ -3251,16 +3466,21 @@
         tdIdx.textContent = idx + 1;
         tr.appendChild(tdIdx);
 
-        const buildCellInput = (colKey, isSharedX = false) => {
+        cols.forEach((col) => {
           const td = document.createElement('td');
-          if (isSharedX) td.className = 'td-shared-x';
+          if (col.isGroupStart) td.classList.add('group-divider-left');
+          if (isMulti) {
+            td.style.backgroundColor = col.palette.tdBg;
+          }
+
           const inp = document.createElement('input');
           inp.type = 'number';
           inp.step = 'any';
           inp.inputMode = 'decimal';
-          inp.value = row[colKey];
+          inp.value = row[col.key] !== undefined ? row[col.key] : '';
           let preEditSnap = null;
           let recordedEdit = false;
+
           inp.addEventListener('focus', () => {
             preEditSnap = cloneRows(state.rows);
             recordedEdit = false;
@@ -3270,18 +3490,13 @@
               pushUndoSnapshot(preEditSnap);
               recordedEdit = true;
             }
-            state.rows[idx][colKey] = e.target.value;
+            state.rows[idx][col.key] = e.target.value;
             updateChartAndStats();
           });
-          td.appendChild(inp);
-          return td;
-        };
 
-        tr.appendChild(buildCellInput('x', dual));
-        tr.appendChild(buildCellInput('y1', false));
-        if (dual) {
-          tr.appendChild(buildCellInput('y2', false));
-        }
+          td.appendChild(inp);
+          tr.appendChild(td);
+        });
 
         const tdDel = document.createElement('td');
         tdDel.className = 'row-action';
@@ -3307,12 +3522,11 @@
       });
     }
 
-    function getValidPointsForSeries(seriesNum) {
+    function getValidPointsForSeriesItem(seriesItem) {
       const pts = [];
-      const yKey = seriesNum === 1 ? 'y1' : 'y2';
       state.rows.forEach((r) => {
-        const xs = String(r.x).trim();
-        const ys = String(r[yKey]).trim();
+        const xs = String(r[seriesItem.xKey] ?? '').trim();
+        const ys = String(r[seriesItem.yKey] ?? '').trim();
         if (xs === '' || ys === '') return;
         const xn = Number(xs);
         const yn = Number(ys);
@@ -3348,13 +3562,11 @@
     }
 
     function updateChartAndStats() {
-      const points1 = getValidPointsForSeries(1);
-      const points2 = state.hasSecondSeries ? getValidPointsForSeries(2) : [];
+      const allSeries = getAllPlottableSeries();
+      const isMulti = allSeries.length > 1;
       const xLabel = formatAxisLabel(state.xName, state.xUnit);
       const yLabel = formatAxisLabel(state.yName, state.yUnit);
       const chartTitleText = `${state.yName}與${state.xName}關係圖`;
-      const s1Name = getSeriesName(1);
-      const s2Name = getSeriesName(2);
 
       if (chartInstance) {
         chartInstance.destroy();
@@ -3362,20 +3574,19 @@
       }
 
       const ctx = mainCanvas.getContext('2d');
+      lastRegResults.clear();
 
       if (state.chartType === 'bar') {
-        lastRegResult1 = null;
-        lastRegResult2 = null;
-
         let barLabels = [];
         let barDatasets = [];
 
-        if (!state.hasSecondSeries) {
-          barLabels = points1.map((p) => String(p.x));
+        if (!isMulti) {
+          const pts = getValidPointsForSeriesItem(allSeries[0]);
+          barLabels = pts.map((p) => String(p.x));
           barDatasets = [
             {
               label: yLabel,
-              data: points1.map((p) => p.y),
+              data: pts.map((p) => p.y),
               backgroundColor: 'rgba(29, 78, 216, 0.78)',
               borderColor: 'rgba(29, 78, 216, 1)',
               borderWidth: 1.5,
@@ -3383,30 +3594,23 @@
             }
           ];
         } else {
-          const xSet = new Set([...points1.map((p) => p.x), ...points2.map((p) => p.x)]);
-          const sortedX = Array.from(xSet).sort((a, b) => a - b);
-          const map1 = new Map(points1.map((p) => [p.x, p.y]));
-          const map2 = new Map(points2.map((p) => [p.x, p.y]));
+          const xSet = new Set();
+          const seriesMaps = allSeries.map((s) => {
+            const pts = getValidPointsForSeriesItem(s);
+            pts.forEach((p) => xSet.add(p.x));
+            return new Map(pts.map((p) => [p.x, p.y]));
+          });
 
+          const sortedX = Array.from(xSet).sort((a, b) => a - b);
           barLabels = sortedX.map((x) => String(x));
-          barDatasets = [
-            {
-              label: s1Name,
-              data: sortedX.map((x) => (map1.has(x) ? map1.get(x) : null)),
-              backgroundColor: 'rgba(29, 78, 216, 0.78)',
-              borderColor: 'rgba(29, 78, 216, 1)',
-              borderWidth: 1.5,
-              borderRadius: 4
-            },
-            {
-              label: s2Name,
-              data: sortedX.map((x) => (map2.has(x) ? map2.get(x) : null)),
-              backgroundColor: 'rgba(5, 150, 105, 0.78)',
-              borderColor: 'rgba(5, 150, 105, 1)',
-              borderWidth: 1.5,
-              borderRadius: 4
-            }
-          ];
+          barDatasets = allSeries.map((s, idx) => ({
+            label: s.displayName,
+            data: sortedX.map((x) => (seriesMaps[idx].has(x) ? seriesMaps[idx].get(x) : null)),
+            backgroundColor: s.palette.barBg,
+            borderColor: s.palette.color,
+            borderWidth: 1.5,
+            borderRadius: 4
+          }));
         }
 
         chartInstance = new Chart(ctx, {
@@ -3424,7 +3628,7 @@
             },
             plugins: {
               legend: {
-                display: state.hasSecondSeries,
+                display: isMulti,
                 position: 'top',
                 labels: {
                   font: { size: 12.5, family: fontFamilyStr },
@@ -3457,10 +3661,13 @@
       // ================= SCATTER PLOT MODE =================
       const datasets = [];
 
-      if (!state.hasSecondSeries) {
+      if (!isMulti) {
+        const s0 = allSeries[0];
+        const pts = getValidPointsForSeriesItem(s0);
+
         datasets.push({
           label: '實驗數據點',
-          data: points1,
+          data: pts,
           backgroundColor: '#1d4ed8',
           borderColor: '#1e3a8a',
           pointStyle: 'circle',
@@ -3469,15 +3676,13 @@
           showLine: false
         });
 
-        if (!state.showTrendline) {
-          lastRegResult1 = null;
-        } else {
-          const reg1 = calculateRegressionForSeries(points1, state.trendType1, state.polyDegree1);
-          lastRegResult1 = reg1;
-          if (!reg1.error) {
+        if (state.showTrendline) {
+          const reg = calculateRegressionForSeries(pts, s0.yObj.trendType, s0.yObj.polyDegree);
+          lastRegResults.set(s0.seriesId, reg);
+          if (!reg.error) {
             datasets.push({
               label: '趨勢線',
-              data: buildCurvePoints(points1, reg1, state.trendType1),
+              data: buildCurvePoints(pts, reg, s0.yObj.trendType),
               type: 'line',
               borderColor: '#dc2626',
               borderWidth: 2.2,
@@ -3489,67 +3694,42 @@
             });
           }
         }
-        lastRegResult2 = null;
       } else {
-        datasets.push({
-          label: `${s1Name} (數據)`,
-          data: points1,
-          backgroundColor: '#1d4ed8',
-          borderColor: '#1e3a8a',
-          pointStyle: 'circle',
-          pointRadius: 5.5,
-          pointHoverRadius: 7,
-          showLine: false
+        // Multi-series scatter plot
+        allSeries.forEach((s) => {
+          const pts = getValidPointsForSeriesItem(s);
+          datasets.push({
+            label: `${s.displayName} (數據)`,
+            data: pts,
+            backgroundColor: s.palette.color,
+            borderColor: s.palette.borderColor,
+            pointStyle: s.palette.pointStyle,
+            pointRadius: s.palette.pointRadius,
+            pointHoverRadius: s.palette.pointRadius + 1.5,
+            showLine: false
+          });
         });
 
-        datasets.push({
-          label: `${s2Name} (數據)`,
-          data: points2,
-          backgroundColor: '#059669',
-          borderColor: '#065f46',
-          pointStyle: 'triangle',
-          pointRadius: 6.5,
-          pointHoverRadius: 8,
-          showLine: false
-        });
-
-        if (!state.showTrendline) {
-          lastRegResult1 = null;
-          lastRegResult2 = null;
-        } else {
-          const reg1 = calculateRegressionForSeries(points1, state.trendType1, state.polyDegree1);
-          lastRegResult1 = reg1;
-          if (!reg1.error) {
-            datasets.push({
-              label: `${s1Name} (趨勢線)`,
-              data: buildCurvePoints(points1, reg1, state.trendType1),
-              type: 'line',
-              borderColor: '#1d4ed8',
-              borderWidth: 2.2,
-              borderDash: [6, 4],
-              pointRadius: 0,
-              pointHoverRadius: 0,
-              fill: false,
-              tension: 0
-            });
-          }
-
-          const reg2 = calculateRegressionForSeries(points2, state.trendType2, state.polyDegree2);
-          lastRegResult2 = reg2;
-          if (!reg2.error) {
-            datasets.push({
-              label: `${s2Name} (趨勢線)`,
-              data: buildCurvePoints(points2, reg2, state.trendType2),
-              type: 'line',
-              borderColor: '#059669',
-              borderWidth: 2.2,
-              borderDash: [6, 4],
-              pointRadius: 0,
-              pointHoverRadius: 0,
-              fill: false,
-              tension: 0
-            });
-          }
+        if (state.showTrendline) {
+          allSeries.forEach((s) => {
+            const pts = getValidPointsForSeriesItem(s);
+            const reg = calculateRegressionForSeries(pts, s.yObj.trendType, s.yObj.polyDegree);
+            lastRegResults.set(s.seriesId, reg);
+            if (!reg.error) {
+              datasets.push({
+                label: `${s.displayName} (趨勢線)`,
+                data: buildCurvePoints(pts, reg, s.yObj.trendType),
+                type: 'line',
+                borderColor: s.palette.color,
+                borderWidth: 2.2,
+                borderDash: [6, 4],
+                pointRadius: 0,
+                pointHoverRadius: 0,
+                fill: false,
+                tension: 0
+              });
+            }
+          });
         }
       }
 
@@ -3623,19 +3803,17 @@
     });
 
     function getExportBaseName() {
-      return state.hasSecondSeries
-        ? `${getSeriesName(1)}與${getSeriesName(2)}_${state.yName}與${state.xName}`
+      const allSeries = getAllPlottableSeries();
+      return allSeries.length > 1
+        ? `${allSeries.map((s) => s.displayName).join('與')}_${state.yName}與${state.xName}`
         : `${state.yName}與${state.xName}`;
     }
 
     function getNonEmptyExportRows() {
-      const dual = state.hasSecondSeries;
-      const filtered = state.rows.filter((r) => {
-        const xs = String(r.x).trim();
-        const y1s = String(r.y1).trim();
-        const y2s = dual ? String(r.y2).trim() : '';
-        return xs !== '' || y1s !== '' || y2s !== '';
-      });
+      const cols = getOrderedColumnDescriptors();
+      const filtered = state.rows.filter((r) =>
+        cols.some((c) => String(r[c.key] ?? '').trim() !== '')
+      );
       return filtered.length > 0 ? filtered : state.rows;
     }
 
@@ -3653,32 +3831,51 @@
     // 2. Export Data Table as High-Resolution PNG
     document.getElementById('btn-export-table-png').addEventListener('click', () => {
       closeExportMenu();
-      const dual = state.hasSecondSeries;
       const xLabel = formatAxisLabel(state.xName, state.xUnit);
       const yLabel = formatAxisLabel(state.yName, state.yUnit);
-      const s1Name = getSeriesName(1);
-      const s2Name = getSeriesName(2);
+      const cols = getOrderedColumnDescriptors();
+      const isMulti = cols.length > 2;
       const exportRows = getNonEmptyExportRows();
+      const allSeries = getAllPlottableSeries();
 
-      const headers = dual
-        ? ['#', xLabel, `${s1Name} - ${yLabel}`, `${s2Name} - ${yLabel}`]
-        : ['#', xLabel, yLabel];
-
-      const bodyRows = exportRows.map((r, idx) => {
-        const xv = String(r.x).trim() || '—';
-        const y1v = String(r.y1).trim() || '—';
-        if (!dual) {
-          return [String(idx + 1), xv, y1v];
+      const headerSpecs = [{ text: '#', thBg: '#f1f5f9', thColor: '#1e293b', tdBg: null }];
+      cols.forEach((col) => {
+        if (col.type === 'x') {
+          const text = col.isSharedX
+            ? `${xLabel} (共用)`
+            : isMulti
+            ? `實驗 ${col.expIdx + 1} - ${xLabel}`
+            : xLabel;
+          headerSpecs.push({
+            text,
+            thBg: isMulti ? col.palette.thBg : '#f1f5f9',
+            thColor: isMulti ? col.palette.thColor : '#1e293b',
+            tdBg: isMulti ? col.palette.tdBg : null
+          });
+        } else {
+          const text = isMulti ? `${col.seriesInfo.displayName} - ${yLabel}` : yLabel;
+          headerSpecs.push({
+            text,
+            thBg: isMulti ? col.palette.thBg : '#f1f5f9',
+            thColor: isMulti ? col.palette.thColor : '#1e293b',
+            tdBg: isMulti ? col.palette.tdBg : null
+          });
         }
-        const y2v = String(r.y2).trim() || '—';
-        return [String(idx + 1), xv, y1v, y2v];
       });
 
-      const tableTitle = dual
-        ? `${s1Name}與${s2Name} — ${state.yName}與${state.xName}實驗數據表`
+      const bodyRows = exportRows.map((r, idx) => {
+        const cells = [String(idx + 1)];
+        cols.forEach((c) => {
+          cells.push(String(r[c.key] ?? '').trim() || '—');
+        });
+        return cells;
+      });
+
+      const tableTitle = isMulti
+        ? `${allSeries.map((s) => s.displayName).join('、')} — ${state.yName}與${state.xName}實驗數據表`
         : `${state.yName}與${state.xName}實驗數據表`;
 
-      const dpr = 2; // crisp 2x export resolution
+      const dpr = 2;
       const padX = 28;
       const padTop = 24;
       const padBottom = 26;
@@ -3693,9 +3890,9 @@
       mCtx.font = `bold 17px ${fontFamilyStr}`;
       const titleW = mCtx.measureText(tableTitle).width;
 
-      const colWidths = headers.map((h, cIdx) => {
+      const colWidths = headerSpecs.map((hSpec, cIdx) => {
         mCtx.font = `bold 14px ${fontFamilyStr}`;
-        let maxW = mCtx.measureText(h).width;
+        let maxW = mCtx.measureText(hSpec.text).width;
         mCtx.font = `14px ${fontFamilyStr}`;
         bodyRows.forEach((row) => {
           const w = mCtx.measureText(row[cIdx]).width;
@@ -3724,11 +3921,9 @@
       const ctx = outCanvas.getContext('2d');
       ctx.scale(dpr, dpr);
 
-      // Solid white background
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, totalW, totalH);
 
-      // Table Title
       ctx.fillStyle = '#0f172a';
       ctx.font = `bold 17px ${fontFamilyStr}`;
       ctx.textAlign = 'center';
@@ -3738,47 +3933,33 @@
       const tableX = padX;
       const tableY = padTop + titleAreaH;
 
-      // Draw Header Row
       let curX = tableX;
-      headers.forEach((hText, cIdx) => {
+      headerSpecs.forEach((hSpec, cIdx) => {
         const cw = colWidths[cIdx];
-        if (dual && cIdx === 2) {
-          ctx.fillStyle = '#eff6ff';
-        } else if (dual && cIdx === 3) {
-          ctx.fillStyle = '#ecfdf5';
-        } else {
-          ctx.fillStyle = '#f1f5f9';
-        }
+        ctx.fillStyle = hSpec.thBg;
         ctx.fillRect(curX, tableY, cw, headerH);
 
         ctx.strokeStyle = '#cbd5e1';
         ctx.lineWidth = 1;
         ctx.strokeRect(curX, tableY, cw, headerH);
 
-        if (dual && cIdx === 2) {
-          ctx.fillStyle = '#1e3a8a';
-        } else if (dual && cIdx === 3) {
-          ctx.fillStyle = '#065f46';
-        } else {
-          ctx.fillStyle = '#1e293b';
-        }
+        ctx.fillStyle = hSpec.thColor;
         ctx.font = `bold 14px ${fontFamilyStr}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(hText, curX + cw / 2, tableY + headerH / 2);
+        ctx.fillText(hSpec.text, curX + cw / 2, tableY + headerH / 2);
 
         curX += cw;
       });
 
-      // Draw Body Rows
       bodyRows.forEach((rCells, rIdx) => {
         const ry = tableY + headerH + rIdx * rowH;
         let rx = tableX;
-        const rowBg = rIdx % 2 === 1 ? '#f8fafc' : '#ffffff';
+        const defaultRowBg = rIdx % 2 === 1 ? '#f8fafc' : '#ffffff';
 
         rCells.forEach((valText, cIdx) => {
           const cw = colWidths[cIdx];
-          ctx.fillStyle = rowBg;
+          ctx.fillStyle = headerSpecs[cIdx].tdBg || defaultRowBg;
           ctx.fillRect(rx, ry, cw, rowH);
 
           ctx.strokeStyle = '#cbd5e1';
@@ -3795,7 +3976,6 @@
         });
       });
 
-      // Outer border
       ctx.strokeStyle = '#94a3b8';
       ctx.lineWidth = 1.2;
       ctx.strokeRect(tableX, tableY, tableW, headerH + bodyRows.length * rowH);
@@ -3827,7 +4007,6 @@
       return s;
     }
 
-    // Standard CRC32 table for valid ZIP / XLSX archive generation
     const crc32Table = (() => {
       const table = new Uint32Array(256);
       for (let i = 0; i < 256; i++) {
@@ -3876,12 +4055,12 @@
 
       let ptr = 0;
       fileEntries.forEach((entry) => {
-        view.setUint32(ptr, 0x04034b50, true); // Local file header signature
-        view.setUint16(ptr + 4, 20, true);      // Version needed
-        view.setUint16(ptr + 6, 0x0800, true);  // UTF-8 filename flag
-        view.setUint16(ptr + 8, 0, true);       // Compression: STORE (0)
-        view.setUint16(ptr + 10, 0, true);      // Mod time
-        view.setUint16(ptr + 12, 0x0021, true); // Mod date
+        view.setUint32(ptr, 0x04034b50, true);
+        view.setUint16(ptr + 4, 20, true);
+        view.setUint16(ptr + 6, 0x0800, true);
+        view.setUint16(ptr + 8, 0, true);
+        view.setUint16(ptr + 10, 0, true);
+        view.setUint16(ptr + 12, 0x0021, true);
         view.setUint32(ptr + 14, entry.crc, true);
         view.setUint32(ptr + 18, entry.dataBytes.length, true);
         view.setUint32(ptr + 22, entry.dataBytes.length, true);
@@ -3895,7 +4074,7 @@
       });
 
       fileEntries.forEach((entry) => {
-        view.setUint32(ptr, 0x02014b50, true); // Central directory header signature
+        view.setUint32(ptr, 0x02014b50, true);
         view.setUint16(ptr + 4, 20, true);
         view.setUint16(ptr + 6, 20, true);
         view.setUint16(ptr + 8, 0x0800, true);
@@ -3917,7 +4096,7 @@
         ptr += entry.nameBytes.length;
       });
 
-      view.setUint32(ptr, 0x06054b50, true); // End of central directory signature
+      view.setUint32(ptr, 0x06054b50, true);
       view.setUint16(ptr + 4, 0, true);
       view.setUint16(ptr + 6, 0, true);
       view.setUint16(ptr + 8, fileEntries.length, true);
@@ -3931,16 +4110,22 @@
 
     document.getElementById('btn-export-table-excel').addEventListener('click', () => {
       closeExportMenu();
-      const dual = state.hasSecondSeries;
       const xLabel = formatAxisLabel(state.xName, state.xUnit);
       const yLabel = formatAxisLabel(state.yName, state.yUnit);
-      const s1Name = getSeriesName(1);
-      const s2Name = getSeriesName(2);
+      const cols = getOrderedColumnDescriptors();
+      const isMulti = cols.length > 2;
       const exportRows = getNonEmptyExportRows();
 
-      const headers = dual
-        ? [xLabel, `${s1Name} - ${yLabel}`, `${s2Name} - ${yLabel}`]
-        : [xLabel, yLabel];
+      const headers = cols.map((col) => {
+        if (col.type === 'x') {
+          return col.isSharedX
+            ? `${xLabel} (共用)`
+            : isMulti
+            ? `實驗 ${col.expIdx + 1} - ${xLabel}`
+            : xLabel;
+        }
+        return isMulti ? `${col.seriesInfo.displayName} - ${yLabel}` : yLabel;
+      });
 
       const colWidthsXml = headers
         .map((h, i) => {
@@ -3951,7 +4136,6 @@
 
       let sheetRowsXml = '';
 
-      // Row 1: Styled Header Row
       const headerCellsXml = headers
         .map((h, cIdx) => {
           const ref = `${getExcelColLetter(cIdx)}1`;
@@ -3960,14 +4144,12 @@
         .join('');
       sheetRowsXml += `<row r="1" ht="22" customHeight="1">${headerCellsXml}</row>`;
 
-      // Data Rows (Row 2+)
       exportRows.forEach((r, rIdx) => {
         const excelRowNum = rIdx + 2;
-        const vals = dual ? [r.x, r.y1, r.y2] : [r.x, r.y1];
-        const cellsXml = vals
-          .map((rawVal, cIdx) => {
+        const cellsXml = cols
+          .map((c, cIdx) => {
             const ref = `${getExcelColLetter(cIdx)}${excelRowNum}`;
-            const trimmed = String(rawVal).trim();
+            const trimmed = String(r[c.key] ?? '').trim();
             if (trimmed !== '' && !Number.isNaN(Number(trimmed)) && Number.isFinite(Number(trimmed))) {
               return `<c r="${ref}" t="n" s="2"><v>${Number(trimmed)}</v></c>`;
             }
@@ -4062,34 +4244,6 @@
     });
 
     // ================= WORKSPACE CONTROLS =================
-    chkTrendline.addEventListener('change', (e) => {
-      state.showTrendline = e.target.checked;
-      syncTrendlineControlStates();
-      updateChartAndStats();
-    });
-
-    selTrendType1.addEventListener('change', (e) => {
-      state.trendType1 = e.target.value;
-      polyDegreeGroup1.classList.toggle('hidden', state.trendType1 !== 'polynomial');
-      updateChartAndStats();
-    });
-
-    inpPolyDegree1.addEventListener('input', (e) => {
-      state.polyDegree1 = Number(e.target.value);
-      updateChartAndStats();
-    });
-
-    selTrendType2.addEventListener('change', (e) => {
-      state.trendType2 = e.target.value;
-      polyDegreeGroup2.classList.toggle('hidden', state.trendType2 !== 'polynomial');
-      updateChartAndStats();
-    });
-
-    inpPolyDegree2.addEventListener('input', (e) => {
-      state.polyDegree2 = Number(e.target.value);
-      updateChartAndStats();
-    });
-
     chkShowEq.addEventListener('change', (e) => {
       state.showEquation = e.target.checked;
       if (chartInstance) chartInstance.draw();
@@ -4101,8 +4255,9 @@
     });
 
     btnResetEqPos.addEventListener('click', () => {
-      state.eqBoxPos1 = null;
-      state.eqBoxPos2 = null;
+      getAllPlottableSeries().forEach((s) => {
+        s.yObj.eqBoxPos = null;
+      });
       if (chartInstance) chartInstance.draw();
     });
 
@@ -4116,7 +4271,7 @@
 
     document.getElementById('btn-live-add-row').addEventListener('click', () => {
       pushUndoSnapshot(state.rows);
-      state.rows.push({ x: '', y1: '', y2: '' });
+      state.rows.push(createEmptyRowObj(state.experiments));
       renderLiveTable();
     });
 
