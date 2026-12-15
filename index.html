@@ -360,6 +360,64 @@
       background: var(--danger-soft);
     }
 
+    /* Export Dropdown Menu */
+    .export-dropdown-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .export-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      min-width: 196px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+      padding: 6px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .export-menu-item {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: #1e293b;
+      font-size: 0.9rem;
+      font-weight: 600;
+      justify-content: flex-start;
+      text-align: left;
+      gap: 9px;
+    }
+
+    .export-menu-item:hover:not(:disabled) {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .export-item-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #475569;
+      margin-left: auto;
+    }
+
+    .export-menu-item:hover .export-item-badge {
+      background: #dbeafe;
+      color: var(--primary);
+    }
+
     .dot-s1 {
       width: 9px;
       height: 9px;
@@ -1158,7 +1216,26 @@
         <span class="type-pill" id="header-chart-type">散布圖</span>
       </div>
       <div class="btn-group">
-        <button type="button" class="btn-subtle" id="btn-export-png">匯出圖表 (PNG)</button>
+        <!-- Integrated Export Dropdown Menu -->
+        <div class="export-dropdown-wrapper" id="export-dropdown-wrapper">
+          <button type="button" class="btn-accent-outline" id="btn-export-menu" aria-haspopup="true" aria-expanded="false">
+            匯出 ▾
+          </button>
+          <div class="export-menu hidden" id="export-menu" role="menu">
+            <button type="button" class="export-menu-item" role="menuitem" id="btn-export-chart-png">
+              <span>1. 數據圖</span>
+              <span class="export-item-badge">PNG</span>
+            </button>
+            <button type="button" class="export-menu-item" role="menuitem" id="btn-export-table-png">
+              <span>2. 數據表格</span>
+              <span class="export-item-badge">PNG</span>
+            </button>
+            <button type="button" class="export-menu-item" role="menuitem" id="btn-export-table-excel">
+              <span>3. 數據表格</span>
+              <span class="export-item-badge">Excel</span>
+            </button>
+          </div>
+        </div>
         <button type="button" class="btn-subtle" id="btn-back">返回修改設定</button>
       </div>
     </header>
@@ -1359,6 +1436,10 @@
 
     const headerChartTitle = document.getElementById('header-chart-title');
     const headerChartType = document.getElementById('header-chart-type');
+
+    const exportDropdownWrapper = document.getElementById('export-dropdown-wrapper');
+    const btnExportMenu = document.getElementById('btn-export-menu');
+    const exportMenu = document.getElementById('export-menu');
 
     const trendlineBarNotice = document.getElementById('trendline-bar-notice');
     const trendlineControlsWrapper = document.getElementById('trendline-controls-wrapper');
@@ -2882,7 +2963,6 @@
       lblTrendS1Name.textContent = s1;
       lblTrendS2Name.textContent = s2;
 
-      // Keep Step 1 axis inputs in sync if edited in Analysis Workspace
       xNameInput.value = state.xName;
       xUnitInput.value = state.xUnit;
       yNameInput.value = state.yName;
@@ -2893,6 +2973,7 @@
       undoStack = [];
       updateUndoButtonState();
       state.editingAxisInLive = null;
+      closeExportMenu();
 
       setupScreen.classList.add('hidden');
       analysisScreen.classList.remove('hidden');
@@ -3019,7 +3100,7 @@
       thNum.textContent = '#';
       headTr.appendChild(thNum);
 
-      // X Column Header (clickable to edit X axis name/unit + 共用 badge in dual mode)
+      // X Column Header
       const thX = document.createElement('th');
       if (dual) thX.className = 'th-shared-x';
 
@@ -3071,7 +3152,6 @@
       } else {
         thY1.className = 'th-s1';
 
-        // Editable Series 1 Name Input
         const s1Row = document.createElement('div');
         s1Row.className = 'live-series-name-row';
         const dot1 = document.createElement('span');
@@ -3091,7 +3171,6 @@
         s1Row.appendChild(inpS1);
         thY1.appendChild(s1Row);
 
-        // Sub-label for Y-axis (also clickable to edit Y axis name/unit)
         const subY1 = document.createElement('div');
         subY1.className = 'live-sub-axis-label';
         if (state.editingAxisInLive === 'y') {
@@ -3116,7 +3195,6 @@
         const thY2 = document.createElement('th');
         thY2.className = 'th-s2';
 
-        // Editable Series 2 Name Input
         const s2Row = document.createElement('div');
         s2Row.className = 'live-series-name-row';
         const dot2 = document.createElement('span');
@@ -3136,7 +3214,6 @@
         s2Row.appendChild(inpS2);
         thY2.appendChild(s2Row);
 
-        // Sub-label for Y-axis
         const subY2 = document.createElement('div');
         subY2.className = 'live-sub-axis-label';
         const editBtnY2 = document.createElement('span');
@@ -3522,6 +3599,468 @@
       });
     }
 
+    // ================= EXPORT FUNCTIONS (1. CHART PNG, 2. TABLE PNG, 3. TABLE EXCEL) =================
+    function closeExportMenu() {
+      exportMenu.classList.add('hidden');
+      btnExportMenu.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleExportMenu() {
+      const isHidden = exportMenu.classList.contains('hidden');
+      exportMenu.classList.toggle('hidden', !isHidden);
+      btnExportMenu.setAttribute('aria-expanded', String(isHidden));
+    }
+
+    btnExportMenu.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleExportMenu();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!exportDropdownWrapper.contains(e.target)) {
+        closeExportMenu();
+      }
+    });
+
+    function getExportBaseName() {
+      return state.hasSecondSeries
+        ? `${getSeriesName(1)}與${getSeriesName(2)}_${state.yName}與${state.xName}`
+        : `${state.yName}與${state.xName}`;
+    }
+
+    function getNonEmptyExportRows() {
+      const dual = state.hasSecondSeries;
+      const filtered = state.rows.filter((r) => {
+        const xs = String(r.x).trim();
+        const y1s = String(r.y1).trim();
+        const y2s = dual ? String(r.y2).trim() : '';
+        return xs !== '' || y1s !== '' || y2s !== '';
+      });
+      return filtered.length > 0 ? filtered : state.rows;
+    }
+
+    // 1. Export Chart as PNG
+    document.getElementById('btn-export-chart-png').addEventListener('click', () => {
+      closeExportMenu();
+      if (!chartInstance) return;
+      chartInstance.draw();
+      const link = document.createElement('a');
+      link.download = `${getExportBaseName()}關係圖.png`;
+      link.href = chartInstance.toBase64Image('image/png', 1);
+      link.click();
+    });
+
+    // 2. Export Data Table as High-Resolution PNG
+    document.getElementById('btn-export-table-png').addEventListener('click', () => {
+      closeExportMenu();
+      const dual = state.hasSecondSeries;
+      const xLabel = formatAxisLabel(state.xName, state.xUnit);
+      const yLabel = formatAxisLabel(state.yName, state.yUnit);
+      const s1Name = getSeriesName(1);
+      const s2Name = getSeriesName(2);
+      const exportRows = getNonEmptyExportRows();
+
+      const headers = dual
+        ? ['#', xLabel, `${s1Name} - ${yLabel}`, `${s2Name} - ${yLabel}`]
+        : ['#', xLabel, yLabel];
+
+      const bodyRows = exportRows.map((r, idx) => {
+        const xv = String(r.x).trim() || '—';
+        const y1v = String(r.y1).trim() || '—';
+        if (!dual) {
+          return [String(idx + 1), xv, y1v];
+        }
+        const y2v = String(r.y2).trim() || '—';
+        return [String(idx + 1), xv, y1v, y2v];
+      });
+
+      const tableTitle = dual
+        ? `${s1Name}與${s2Name} — ${state.yName}與${state.xName}實驗數據表`
+        : `${state.yName}與${state.xName}實驗數據表`;
+
+      const dpr = 2; // crisp 2x export resolution
+      const padX = 28;
+      const padTop = 24;
+      const padBottom = 26;
+      const titleAreaH = 38;
+      const headerH = 40;
+      const rowH = 34;
+      const cellPadX = 18;
+
+      const measureCanvas = document.createElement('canvas');
+      const mCtx = measureCanvas.getContext('2d');
+
+      mCtx.font = `bold 17px ${fontFamilyStr}`;
+      const titleW = mCtx.measureText(tableTitle).width;
+
+      const colWidths = headers.map((h, cIdx) => {
+        mCtx.font = `bold 14px ${fontFamilyStr}`;
+        let maxW = mCtx.measureText(h).width;
+        mCtx.font = `14px ${fontFamilyStr}`;
+        bodyRows.forEach((row) => {
+          const w = mCtx.measureText(row[cIdx]).width;
+          if (w > maxW) maxW = w;
+        });
+        const minW = cIdx === 0 ? 52 : 110;
+        return Math.max(minW, Math.ceil(maxW + cellPadX * 2));
+      });
+
+      let tableW = colWidths.reduce((a, b) => a + b, 0);
+      if (tableW < titleW) {
+        const extra = Math.ceil((titleW - tableW) / (colWidths.length - 1));
+        for (let i = 1; i < colWidths.length; i++) {
+          colWidths[i] += extra;
+        }
+        tableW = colWidths.reduce((a, b) => a + b, 0);
+      }
+
+      const totalW = tableW + padX * 2;
+      const totalH = padTop + titleAreaH + headerH + bodyRows.length * rowH + padBottom;
+
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = totalW * dpr;
+      outCanvas.height = totalH * dpr;
+
+      const ctx = outCanvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      // Solid white background
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, totalW, totalH);
+
+      // Table Title
+      ctx.fillStyle = '#0f172a';
+      ctx.font = `bold 17px ${fontFamilyStr}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(tableTitle, totalW / 2, padTop + 14);
+
+      const tableX = padX;
+      const tableY = padTop + titleAreaH;
+
+      // Draw Header Row
+      let curX = tableX;
+      headers.forEach((hText, cIdx) => {
+        const cw = colWidths[cIdx];
+        if (dual && cIdx === 2) {
+          ctx.fillStyle = '#eff6ff';
+        } else if (dual && cIdx === 3) {
+          ctx.fillStyle = '#ecfdf5';
+        } else {
+          ctx.fillStyle = '#f1f5f9';
+        }
+        ctx.fillRect(curX, tableY, cw, headerH);
+
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(curX, tableY, cw, headerH);
+
+        if (dual && cIdx === 2) {
+          ctx.fillStyle = '#1e3a8a';
+        } else if (dual && cIdx === 3) {
+          ctx.fillStyle = '#065f46';
+        } else {
+          ctx.fillStyle = '#1e293b';
+        }
+        ctx.font = `bold 14px ${fontFamilyStr}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(hText, curX + cw / 2, tableY + headerH / 2);
+
+        curX += cw;
+      });
+
+      // Draw Body Rows
+      bodyRows.forEach((rCells, rIdx) => {
+        const ry = tableY + headerH + rIdx * rowH;
+        let rx = tableX;
+        const rowBg = rIdx % 2 === 1 ? '#f8fafc' : '#ffffff';
+
+        rCells.forEach((valText, cIdx) => {
+          const cw = colWidths[cIdx];
+          ctx.fillStyle = rowBg;
+          ctx.fillRect(rx, ry, cw, rowH);
+
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(rx, ry, cw, rowH);
+
+          ctx.fillStyle = cIdx === 0 ? '#64748b' : '#0f172a';
+          ctx.font = cIdx === 0 ? `600 13.5px ${fontFamilyStr}` : `14px ${fontFamilyStr}`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(valText, rx + cw / 2, ry + rowH / 2);
+
+          rx += cw;
+        });
+      });
+
+      // Outer border
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(tableX, tableY, tableW, headerH + bodyRows.length * rowH);
+
+      const link = document.createElement('a');
+      link.download = `${getExportBaseName()}數據表.png`;
+      link.href = outCanvas.toDataURL('image/png', 1);
+      link.click();
+    });
+
+    // 3. Export Data Table as Native Excel (.xlsx)
+    function escapeXml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    function getExcelColLetter(colIdx) {
+      let s = '';
+      let n = colIdx + 1;
+      while (n > 0) {
+        const rem = (n - 1) % 26;
+        s = String.fromCharCode(65 + rem) + s;
+        n = Math.floor((n - 1) / 26);
+      }
+      return s;
+    }
+
+    // Standard CRC32 table for valid ZIP / XLSX archive generation
+    const crc32Table = (() => {
+      const table = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) {
+          c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+        }
+        table[i] = c;
+      }
+      return table;
+    })();
+
+    function computeCrc32(bytes) {
+      let crc = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) {
+        crc = crc32Table[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+      }
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    function createZipBlob(files, mimeType) {
+      const encoder = new TextEncoder();
+      const fileEntries = files.map((f) => {
+        const nameBytes = encoder.encode(f.name);
+        const dataBytes = encoder.encode(f.content);
+        const crc = computeCrc32(dataBytes);
+        return { nameBytes, dataBytes, crc, offset: 0 };
+      });
+
+      let totalSize = 0;
+      fileEntries.forEach((entry) => {
+        entry.offset = totalSize;
+        totalSize += 30 + entry.nameBytes.length + entry.dataBytes.length;
+      });
+
+      const centralDirOffset = totalSize;
+      let centralDirSize = 0;
+      fileEntries.forEach((entry) => {
+        centralDirSize += 46 + entry.nameBytes.length;
+      });
+      totalSize += centralDirSize + 22;
+
+      const buffer = new ArrayBuffer(totalSize);
+      const view = new DataView(buffer);
+      const outBytes = new Uint8Array(buffer);
+
+      let ptr = 0;
+      fileEntries.forEach((entry) => {
+        view.setUint32(ptr, 0x04034b50, true); // Local file header signature
+        view.setUint16(ptr + 4, 20, true);      // Version needed
+        view.setUint16(ptr + 6, 0x0800, true);  // UTF-8 filename flag
+        view.setUint16(ptr + 8, 0, true);       // Compression: STORE (0)
+        view.setUint16(ptr + 10, 0, true);      // Mod time
+        view.setUint16(ptr + 12, 0x0021, true); // Mod date
+        view.setUint32(ptr + 14, entry.crc, true);
+        view.setUint32(ptr + 18, entry.dataBytes.length, true);
+        view.setUint32(ptr + 22, entry.dataBytes.length, true);
+        view.setUint16(ptr + 26, entry.nameBytes.length, true);
+        view.setUint16(ptr + 28, 0, true);
+        ptr += 30;
+        outBytes.set(entry.nameBytes, ptr);
+        ptr += entry.nameBytes.length;
+        outBytes.set(entry.dataBytes, ptr);
+        ptr += entry.dataBytes.length;
+      });
+
+      fileEntries.forEach((entry) => {
+        view.setUint32(ptr, 0x02014b50, true); // Central directory header signature
+        view.setUint16(ptr + 4, 20, true);
+        view.setUint16(ptr + 6, 20, true);
+        view.setUint16(ptr + 8, 0x0800, true);
+        view.setUint16(ptr + 10, 0, true);
+        view.setUint16(ptr + 12, 0, true);
+        view.setUint16(ptr + 14, 0x0021, true);
+        view.setUint32(ptr + 16, entry.crc, true);
+        view.setUint32(ptr + 20, entry.dataBytes.length, true);
+        view.setUint32(ptr + 24, entry.dataBytes.length, true);
+        view.setUint16(ptr + 28, entry.nameBytes.length, true);
+        view.setUint16(ptr + 30, 0, true);
+        view.setUint16(ptr + 32, 0, true);
+        view.setUint16(ptr + 34, 0, true);
+        view.setUint16(ptr + 36, 0, true);
+        view.setUint32(ptr + 38, 0, true);
+        view.setUint32(ptr + 42, entry.offset, true);
+        ptr += 46;
+        outBytes.set(entry.nameBytes, ptr);
+        ptr += entry.nameBytes.length;
+      });
+
+      view.setUint32(ptr, 0x06054b50, true); // End of central directory signature
+      view.setUint16(ptr + 4, 0, true);
+      view.setUint16(ptr + 6, 0, true);
+      view.setUint16(ptr + 8, fileEntries.length, true);
+      view.setUint16(ptr + 10, fileEntries.length, true);
+      view.setUint32(ptr + 12, centralDirSize, true);
+      view.setUint32(ptr + 16, centralDirOffset, true);
+      view.setUint16(ptr + 20, 0, true);
+
+      return new Blob([buffer], { type: mimeType });
+    }
+
+    document.getElementById('btn-export-table-excel').addEventListener('click', () => {
+      closeExportMenu();
+      const dual = state.hasSecondSeries;
+      const xLabel = formatAxisLabel(state.xName, state.xUnit);
+      const yLabel = formatAxisLabel(state.yName, state.yUnit);
+      const s1Name = getSeriesName(1);
+      const s2Name = getSeriesName(2);
+      const exportRows = getNonEmptyExportRows();
+
+      const headers = dual
+        ? [xLabel, `${s1Name} - ${yLabel}`, `${s2Name} - ${yLabel}`]
+        : [xLabel, yLabel];
+
+      const colWidthsXml = headers
+        .map((h, i) => {
+          const width = Math.max(14, h.length * 2 + 4);
+          return `<col min="${i + 1}" max="${i + 1}" width="${width}" customWidth="1"/>`;
+        })
+        .join('');
+
+      let sheetRowsXml = '';
+
+      // Row 1: Styled Header Row
+      const headerCellsXml = headers
+        .map((h, cIdx) => {
+          const ref = `${getExcelColLetter(cIdx)}1`;
+          return `<c r="${ref}" t="inlineStr" s="1"><is><t>${escapeXml(h)}</t></is></c>`;
+        })
+        .join('');
+      sheetRowsXml += `<row r="1" ht="22" customHeight="1">${headerCellsXml}</row>`;
+
+      // Data Rows (Row 2+)
+      exportRows.forEach((r, rIdx) => {
+        const excelRowNum = rIdx + 2;
+        const vals = dual ? [r.x, r.y1, r.y2] : [r.x, r.y1];
+        const cellsXml = vals
+          .map((rawVal, cIdx) => {
+            const ref = `${getExcelColLetter(cIdx)}${excelRowNum}`;
+            const trimmed = String(rawVal).trim();
+            if (trimmed !== '' && !Number.isNaN(Number(trimmed)) && Number.isFinite(Number(trimmed))) {
+              return `<c r="${ref}" t="n" s="2"><v>${Number(trimmed)}</v></c>`;
+            }
+            return `<c r="${ref}" s="2"/>`;
+          })
+          .join('');
+        sheetRowsXml += `<row r="${excelRowNum}">${cellsXml}</row>`;
+      });
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+</Types>`;
+
+      const relsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+      const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    <sheet name="實驗數據" sheetId="1" r:id="rId1"/>
+  </sheets>
+</workbook>`;
+
+      const workbookRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="2">
+    <font><sz val="11"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><name val="Calibri"/></font>
+  </fonts>
+  <fills count="3">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFEFF6FF"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FFCBD5E1"/></left>
+      <right style="thin"><color rgb="FFCBD5E1"/></right>
+      <top style="thin"><color rgb="FFCBD5E1"/></top>
+      <bottom style="thin"><color rgb="FFCBD5E1"/></bottom>
+      <diagonal/>
+    </border>
+  </borders>
+  <cellStyleXfs count="1">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>
+  </cellStyleXfs>
+  <cellXfs count="3">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/>
+  </cellXfs>
+</styleSheet>`;
+
+      const sheet1Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <cols>${colWidthsXml}</cols>
+  <sheetData>${sheetRowsXml}</sheetData>
+</worksheet>`;
+
+      const xlsxBlob = createZipBlob(
+        [
+          { name: '[Content_Types].xml', content: contentTypesXml },
+          { name: '_rels/.rels', content: relsXml },
+          { name: 'xl/workbook.xml', content: workbookXml },
+          { name: 'xl/_rels/workbook.xml.rels', content: workbookRelsXml },
+          { name: 'xl/styles.xml', content: stylesXml },
+          { name: 'xl/worksheets/sheet1.xml', content: sheet1Xml }
+        ],
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      );
+
+      const url = URL.createObjectURL(xlsxBlob);
+      const link = document.createElement('a');
+      link.download = `${getExportBaseName()}數據表.xlsx`;
+      link.href = url;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    });
+
     // ================= WORKSPACE CONTROLS =================
     chkTrendline.addEventListener('change', (e) => {
       state.showTrendline = e.target.checked;
@@ -3582,20 +4121,10 @@
     });
 
     document.getElementById('btn-back').addEventListener('click', () => {
+      closeExportMenu();
       analysisScreen.classList.add('hidden');
       setupScreen.classList.remove('hidden');
       renderAllInputViews();
-    });
-
-    document.getElementById('btn-export-png').addEventListener('click', () => {
-      if (!chartInstance) return;
-      chartInstance.draw();
-      const link = document.createElement('a');
-      link.download = state.hasSecondSeries
-        ? `${getSeriesName(1)}與${getSeriesName(2)}_${state.yName}與${state.xName}關係圖.png`
-        : `${state.yName}與${state.xName}關係圖.png`;
-      link.href = chartInstance.toBase64Image('image/png', 1);
-      link.click();
     });
 
     // ================= INIT =================
