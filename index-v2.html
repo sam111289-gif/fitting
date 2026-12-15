@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>實驗數據分析與趨勢線繪圖工具</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --border: #d8e0ea;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #0f766e;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= SETUP SCREEN ================= */
+    #setup-screen {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .page-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .axis-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .axis-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .axis-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .axis-box-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    .chart-type-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .radio-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+      min-height: 54px;
+    }
+
+    .radio-card input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .radio-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .radio-card-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .radio-card-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Data Input Mode Switcher */
+    .input-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 10px;
+    }
+
+    .mode-tab-btn {
+      min-height: 42px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #475569;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .mode-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.6);
+      color: #0f172a;
+    }
+
+    .mode-tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+
+    .table-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hint-text {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    button:hover {
+      background: #f1f5f9;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-size: 1.05rem;
+      min-height: 48px;
+      padding: 10px 28px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-subtle {
+      background: #f8fafc;
+      font-size: 0.85rem;
+      min-height: 36px;
+      padding: 6px 12px;
+    }
+
+    .btn-accent-outline {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+      color: var(--primary);
+      font-size: 0.86rem;
+      min-height: 36px;
+      padding: 6px 12px;
+    }
+
+    .btn-accent-outline:hover {
+      background: #dbeafe;
+    }
+
+    .btn-icon-del {
+      min-width: 36px;
+      min-height: 36px;
+      padding: 4px 8px;
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fff;
+    }
+
+    .btn-icon-del:hover {
+      background: var(--danger-soft);
+    }
+
+    .data-entry-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .data-entry-table th {
+      background: #f1f5f9;
+      padding: 9px 10px;
+      font-size: 0.88rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: #334155;
+    }
+
+    .data-entry-table td {
+      padding: 6px 6px;
+      border-bottom: 1px solid #eef2f6;
+      vertical-align: middle;
+    }
+
+    .row-num {
+      width: 44px;
+      text-align: center !important;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .row-action {
+      width: 48px;
+      text-align: center !important;
+    }
+
+    /* Spreadsheet Paste Table Styles */
+    .sheet-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .sheet-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .sheet-table th,
+    .sheet-table td {
+      border: 1px solid #cbd5e1;
+      padding: 0;
+    }
+
+    .sheet-corner {
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 10px !important;
+      width: 46px;
+      min-width: 46px;
+    }
+
+    .sheet-axis-header {
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 9px 12px !important;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .sheet-axis-header.sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      min-width: 135px;
+      box-shadow: 2px 0 4px rgba(15, 23, 42, 0.05);
+    }
+
+    .sheet-group-header {
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px 8px !important;
+      min-width: 88px;
+    }
+
+    .sheet-row-idx {
+      background: #f8fafc;
+      color: #64748b;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 6px 8px !important;
+      width: 46px;
+    }
+
+    .sheet-cell-input {
+      width: 100%;
+      min-width: 84px;
+      min-height: 40px !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 7px 10px !important;
+      font-size: 0.96rem !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    .sheet-cell-input:focus {
+      background: #f8fafc !important;
+      box-shadow: inset 0 0 0 2px var(--primary) !important;
+    }
+
+    .sheet-paste-banner {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .input-error {
+      border-color: var(--danger) !important;
+      background-color: var(--danger-soft) !important;
+    }
+
+    .error-banner {
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .submit-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 16px;
+    }
+
+    /* ================= ANALYSIS SCREEN ================= */
+    #analysis-screen {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+    }
+
+    .top-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .top-bar-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar-title {
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: #0f172a;
+    }
+
+    .type-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .workspace-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.38fr 1fr;
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        "chart trendline"
+        "chart datatable";
+      gap: 12px;
+      padding: 12px;
+      min-height: 0;
+    }
+
+    @media (max-width: 820px) {
+      #analysis-screen {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+      }
+      .workspace-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: 420px auto auto;
+        grid-template-areas:
+          "chart"
+          "trendline"
+          "datatable";
+      }
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    #chart-panel {
+      grid-area: chart;
+      padding: 12px 14px 14px;
+    }
+
+    /* Chart Top Header: Left/Center Title+Legend, Top-Right Equation & R^2 Box */
+    .chart-top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 6px;
+      min-height: 52px;
+      flex-shrink: 0;
+    }
+
+    .chart-title-legend-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 2px;
+    }
+
+    .chart-display-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .chart-legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: #475569;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot-blue {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #1d4ed8;
+      border: 1.5px solid #1e3a8a;
+      display: inline-block;
+    }
+
+    .legend-line-red {
+      width: 18px;
+      height: 0;
+      border-top: 2.5px dashed #dc2626;
+      display: inline-block;
+    }
+
+    .chart-overlay-stats {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.85rem;
+      max-width: 56%;
+      flex-shrink: 0;
+    }
+
+    .overlay-stat-line {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      line-height: 1.4;
+      flex-wrap: wrap;
+    }
+
+    .overlay-stat-label {
+      font-weight: 700;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .overlay-stat-val {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      color: #0f172a;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+    }
+
+    #trendline-panel {
+      grid-area: trendline;
+      padding: 14px 16px;
+    }
+
+    #datatable-panel {
+      grid-area: datatable;
+      padding: 12px 14px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .panel-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .trend-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 0;
+      user-select: none;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .checkbox-label.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .trend-select-inline {
+      width: auto !important;
+      min-width: 118px;
+      min-height: 38px !important;
+      padding: 5px 10px !important;
+      font-size: 0.93rem !important;
+    }
+
+    .degree-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .degree-input {
+      width: 66px !important;
+      min-height: 38px !important;
+      padding: 5px 8px !important;
+      font-size: 0.95rem !important;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /* Display Checkboxes Box (replacing old stats box) */
+    .display-options-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+
+    .display-options-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    .display-checkbox-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .sub-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+      margin: 0;
+      user-select: none;
+    }
+
+    .sub-checkbox-label input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .sub-checkbox-label.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .stat-warn {
+      color: var(--danger);
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
+
+    .stat-muted {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .table-scroll {
+      flex: 1;
+      overflow-y: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    .live-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .live-table th {
+      position: sticky;
+      top: 0;
+      background: #f1f5f9;
+      z-index: 1;
+      padding: 7px 8px;
+      font-size: 0.84rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: #334155;
+    }
+
+    .live-table td {
+      padding: 4px 6px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .live-table input[type="number"] {
+      min-height: 36px;
+      padding: 4px 8px;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= STAGE 1: SETUP & DATA INPUT ================= -->
+  <div id="setup-screen">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">實驗數據繪圖與分析工具</h1>
+        <p class="page-subtitle">設定座標軸物理量與單位、輸入實驗數據並選擇圖表形式</p>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn-subtle" id="btn-load-sample">載入範例數據</button>
+        <button type="button" class="btn-subtle" id="btn-clear-all">清空重填</button>
+      </div>
+    </div>
+
+    <div id="setup-error" class="error-banner hidden"></div>
+
+    <!-- Step 1: Axis Settings -->
+    <div class="card">
+      <h2 class="section-title"><span class="step-badge">1</span> 設定 X 軸與 Y 軸物理量及單位</h2>
+      <div class="axis-grid">
+        <div class="axis-box">
+          <div class="axis-box-title">橫軸（X 軸 / 操作變因）</div>
+          <div class="form-row">
+            <div>
+              <label for="x-name">物理量名稱 *</label>
+              <input type="text" id="x-name" placeholder="例如：時間、擺長" />
+            </div>
+            <div>
+              <label for="x-unit">單位（選填）</label>
+              <input type="text" id="x-unit" placeholder="例如：s、cm" />
+            </div>
+          </div>
+        </div>
+        <div class="axis-box">
+          <div class="axis-box-title">縱軸（Y 軸 / 應變變因）</div>
+          <div class="form-row">
+            <div>
+              <label for="y-name">物理量名稱 *</label>
+              <input type="text" id="y-name" placeholder="例如：位置、週期" />
+            </div>
+            <div>
+              <label for="y-unit">單位（選填）</label>
+              <input type="text" id="y-unit" placeholder="例如：m、s" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Chart Type -->
+    <div class="card">
+      <h2 class="section-title"><span class="step-badge">2</span> 選擇繪圖形式</h2>
+      <div class="chart-type-options">
+        <label class="radio-card selected" id="card-scatter">
+          <input type="radio" name="chart-type" value="scatter" checked />
+          <div>
+            <div class="radio-card-title">散布圖</div>
+            <div class="radio-card-desc">呈現兩連續物理量的分布與趨勢線關係</div>
+          </div>
+        </label>
+        <label class="radio-card" id="card-bar">
+          <input type="radio" name="chart-type" value="bar" />
+          <div>
+            <div class="radio-card-title">長條圖</div>
+            <div class="radio-card-desc">比較不同組別或離散數值的大小</div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Step 3: Data Input -->
+    <div class="card">
+      <h2 class="section-title"><span class="step-badge">3</span> 輸入 X 軸與 Y 軸數據</h2>
+
+      <!-- Mode Switcher -->
+      <div class="input-mode-tabs" role="tablist">
+        <button type="button" class="mode-tab-btn active" id="tab-manual-mode" role="tab" aria-selected="true">
+          逐列輸入模式
+        </button>
+        <button type="button" class="mode-tab-btn" id="tab-sheet-mode" role="tab" aria-selected="false">
+          試算表 / Excel 貼上模式
+        </button>
+      </div>
+
+      <!-- Mode A: Original Row-by-Row Input -->
+      <div id="manual-input-section">
+        <div class="table-toolbar">
+          <span class="hint-text">提示：按 Enter 鍵可自動跳至下一格或新增列；亦可直接從試算表複製兩欄貼上。</span>
+          <div class="btn-group">
+            <button type="button" class="btn-subtle" id="btn-add-row">+ 新增一列</button>
+            <button type="button" class="btn-subtle" id="btn-add-5rows">+ 新增 5 列</button>
+          </div>
+        </div>
+        <table class="data-entry-table">
+          <thead>
+            <tr>
+              <th class="row-num">#</th>
+              <th id="setup-th-x">X 軸數據</th>
+              <th id="setup-th-y">Y 軸數據</th>
+              <th class="row-action">刪除</th>
+            </tr>
+          </thead>
+          <tbody id="setup-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Mode B: Spreadsheet / Excel Paste Mode -->
+      <div id="sheet-input-section" class="hidden">
+        <div class="table-toolbar">
+          <div class="btn-group">
+            <span class="count-badge" id="sheet-group-count">目前組數：5 組</span>
+            <button type="button" class="btn-subtle" id="btn-sheet-dec">- 減少組數</button>
+            <button type="button" class="btn-subtle" id="btn-sheet-inc">+ 增加組數</button>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn-accent-outline" id="btn-sheet-transpose">⇄ 轉置（目前：直向）</button>
+            <button type="button" class="btn-subtle" id="btn-sheet-clear">清空數據</button>
+          </div>
+        </div>
+
+        <div class="sheet-paste-banner">
+          <span id="sheet-paste-hint">操作方式：先設定好組數與方向，再點擊第 1 組數據格貼上（Ctrl+V / 長按貼上）從 Excel 或 Google 試算表複製的數據。</span>
+        </div>
+
+        <div class="sheet-wrapper" id="sheet-grid-container"></div>
+      </div>
+
+      <div class="submit-bar">
+        <button type="button" class="btn-primary" id="btn-confirm">確認並開始分析</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STAGE 2: ANALYSIS WORKSPACE ================= -->
+  <div id="analysis-screen" class="hidden">
+    <header class="top-bar">
+      <div class="top-bar-info">
+        <span class="top-bar-title" id="header-chart-title">實驗數據圖</span>
+        <span class="type-pill" id="header-chart-type">散布圖</span>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn-subtle" id="btn-export-png">匯出圖表 (PNG)</button>
+        <button type="button" class="btn-subtle" id="btn-back">返回修改設定</button>
+      </div>
+    </header>
+
+    <main class="workspace-grid">
+      <!-- Left Half: Chart Display -->
+      <section class="panel" id="chart-panel">
+        <div class="chart-top-header">
+          <div class="chart-title-legend-area">
+            <div class="chart-display-title" id="chart-panel-title">實驗數據圖</div>
+            <div class="chart-legend-row" id="chart-legend-row">
+              <span class="legend-item"><span class="legend-dot-blue"></span>實驗數據點</span>
+              <span class="legend-item" id="legend-trend-item"><span class="legend-line-red"></span>趨勢線</span>
+            </div>
+          </div>
+
+          <!-- Top-Right Equation & R^2 Box beside Legend -->
+          <div class="chart-overlay-stats" id="chart-overlay-stats">
+            <div class="overlay-stat-line" id="overlay-eq-row">
+              <span class="overlay-stat-label">趨勢線方程式：</span>
+              <span class="overlay-stat-val" id="eq-output">—</span>
+            </div>
+            <div class="overlay-stat-line" id="overlay-r2-row">
+              <span class="overlay-stat-label">決定係數 R²：</span>
+              <span class="overlay-stat-val" id="r2-output">—</span>
+            </div>
+            <div class="stat-warn hidden" id="overlay-warn-row"></div>
+          </div>
+        </div>
+
+        <div class="canvas-wrapper">
+          <canvas id="main-chart"></canvas>
+        </div>
+      </section>
+
+      <!-- Top Right: Trendline Controls & Display Checkboxes -->
+      <section class="panel" id="trendline-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">圖形與趨勢線設定</h2>
+        </div>
+
+        <div id="trendline-bar-notice" class="stat-muted hidden">
+          長條圖適用於離散類別比較，不適用連續函數趨勢線分析。
+        </div>
+
+        <div id="trendline-controls-wrapper">
+          <div class="trend-controls">
+            <label class="checkbox-label">
+              <input type="checkbox" id="chk-trendline" checked />
+              <span>趨勢線</span>
+            </label>
+            <select id="sel-trend-type" class="trend-select-inline" aria-label="趨勢線種類">
+              <option value="linear">直線</option>
+              <option value="parabola">拋物線</option>
+              <option value="polynomial">多項式</option>
+              <option value="exponential">指數</option>
+              <option value="logarithmic">對數</option>
+            </select>
+            <span class="degree-group hidden" id="poly-degree-group">
+              <label for="inp-poly-degree" style="margin:0;">次方：</label>
+              <input type="number" id="inp-poly-degree" class="degree-input" min="1" max="15" step="1" value="3" inputmode="numeric" />
+            </span>
+          </div>
+
+          <!-- Display Toggle Checkboxes -->
+          <div class="display-options-box">
+            <div class="display-options-title">圖表顯示資訊勾選</div>
+            <div class="display-checkbox-row">
+              <label class="sub-checkbox-label" id="lbl-show-eq">
+                <input type="checkbox" id="chk-show-eq" checked />
+                <span>趨勢線方程式</span>
+              </label>
+              <label class="sub-checkbox-label" id="lbl-show-r2">
+                <input type="checkbox" id="chk-show-r2" checked />
+                <span>決定係數 (R²)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Right: Editable Live Data Table -->
+      <section class="panel" id="datatable-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">實驗數據表（修改後圖表同步更新）</h2>
+          <button type="button" class="btn-subtle" id="btn-live-add-row">+ 新增列</button>
+        </div>
+        <div class="table-scroll">
+          <table class="live-table">
+            <thead>
+              <tr>
+                <th class="row-num">#</th>
+                <th id="live-th-x">X</th>
+                <th id="live-th-y">Y</th>
+                <th class="row-action">刪除</th>
+              </tr>
+            </thead>
+            <tbody id="live-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ================= STATE =================
+    const state = {
+      xName: '',
+      xUnit: '',
+      yName: '',
+      yUnit: '',
+      chartType: 'scatter',
+      inputMode: 'manual', // 'manual' | 'sheet'
+      sheetTransposed: false, // false = vertical (2 cols x N rows), true = horizontal (2 rows x N cols)
+      rows: [
+        { x: '', y: '' },
+        { x: '', y: '' },
+        { x: '', y: '' },
+        { x: '', y: '' },
+        { x: '', y: '' }
+      ],
+      showTrendline: true,
+      trendType: 'linear',
+      polyDegree: 3,
+      showEquation: true,
+      showR2: true
+    };
+
+    let chartInstance = null;
+    let lastRegResult = null;
+
+    // ================= DOM ELEMENTS =================
+    const setupScreen = document.getElementById('setup-screen');
+    const analysisScreen = document.getElementById('analysis-screen');
+    const setupError = document.getElementById('setup-error');
+
+    const xNameInput = document.getElementById('x-name');
+    const xUnitInput = document.getElementById('x-unit');
+    const yNameInput = document.getElementById('y-name');
+    const yUnitInput = document.getElementById('y-unit');
+
+    const setupThX = document.getElementById('setup-th-x');
+    const setupThY = document.getElementById('setup-th-y');
+    const setupTbody = document.getElementById('setup-tbody');
+
+    const tabManualMode = document.getElementById('tab-manual-mode');
+    const tabSheetMode = document.getElementById('tab-sheet-mode');
+    const manualInputSection = document.getElementById('manual-input-section');
+    const sheetInputSection = document.getElementById('sheet-input-section');
+    const sheetGroupCount = document.getElementById('sheet-group-count');
+    const btnSheetTranspose = document.getElementById('btn-sheet-transpose');
+    const sheetGridContainer = document.getElementById('sheet-grid-container');
+
+    const cardScatter = document.getElementById('card-scatter');
+    const cardBar = document.getElementById('card-bar');
+
+    const headerChartTitle = document.getElementById('header-chart-title');
+    const headerChartType = document.getElementById('header-chart-type');
+
+    const chartPanelTitle = document.getElementById('chart-panel-title');
+    const chartLegendRow = document.getElementById('chart-legend-row');
+    const legendTrendItem = document.getElementById('legend-trend-item');
+    const chartOverlayStats = document.getElementById('chart-overlay-stats');
+    const overlayEqRow = document.getElementById('overlay-eq-row');
+    const overlayR2Row = document.getElementById('overlay-r2-row');
+    const overlayWarnRow = document.getElementById('overlay-warn-row');
+    const eqOutput = document.getElementById('eq-output');
+    const r2Output = document.getElementById('r2-output');
+
+    const trendlineBarNotice = document.getElementById('trendline-bar-notice');
+    const trendlineControlsWrapper = document.getElementById('trendline-controls-wrapper');
+    const chkTrendline = document.getElementById('chk-trendline');
+    const selTrendType = document.getElementById('sel-trend-type');
+    const polyDegreeGroup = document.getElementById('poly-degree-group');
+    const inpPolyDegree = document.getElementById('inp-poly-degree');
+    const chkShowEq = document.getElementById('chk-show-eq');
+    const chkShowR2 = document.getElementById('chk-show-r2');
+    const lblShowEq = document.getElementById('lbl-show-eq');
+    const lblShowR2 = document.getElementById('lbl-show-r2');
+
+    const liveThX = document.getElementById('live-th-x');
+    const liveThY = document.getElementById('live-th-y');
+    const liveTbody = document.getElementById('live-tbody');
+
+    // ================= HELPERS =================
+    function formatAxisLabel(name, unit) {
+      const n = (name || '').trim();
+      const u = (unit || '').trim();
+      if (!n) return '';
+      return u ? `${n} (${u})` : n;
+    }
+
+    function updateAxisHeadersEverywhere() {
+      const xl = formatAxisLabel(xNameInput.value, xUnitInput.value);
+      const yl = formatAxisLabel(yNameInput.value, yUnitInput.value);
+      setupThX.textContent = xl ? `X 軸：${xl}` : 'X 軸數據';
+      setupThY.textContent = yl ? `Y 軸：${yl}` : 'Y 軸數據';
+
+      // Also update spreadsheet mode axis header labels without losing focus
+      const sheetXHeader = document.getElementById('sheet-axis-x-label');
+      const sheetYHeader = document.getElementById('sheet-axis-y-label');
+      if (sheetXHeader) sheetXHeader.textContent = xl || 'X 軸（未命名）';
+      if (sheetYHeader) sheetYHeader.textContent = yl || 'Y 軸（未命名）';
+    }
+
+    // ================= SETUP TABLE (MODE A: MANUAL) =================
+    function renderSetupTable() {
+      setupTbody.innerHTML = '';
+      state.rows.forEach((row, idx) => {
+        const tr = document.createElement('tr');
+
+        const tdIdx = document.createElement('td');
+        tdIdx.className = 'row-num';
+        tdIdx.textContent = idx + 1;
+
+        const tdX = document.createElement('td');
+        const inpX = document.createElement('input');
+        inpX.type = 'number';
+        inpX.step = 'any';
+        inpX.inputMode = 'decimal';
+        inpX.placeholder = '輸入 X';
+        inpX.value = row.x;
+        inpX.dataset.index = idx;
+        inpX.dataset.col = 'x';
+        inpX.addEventListener('input', (e) => {
+          state.rows[idx].x = e.target.value;
+          inpX.classList.remove('input-error');
+        });
+        inpX.addEventListener('keydown', (e) => handleSetupKeydown(e, idx, 'x'));
+        inpX.addEventListener('paste', (e) => handleManualTablePaste(e, idx));
+        tdX.appendChild(inpX);
+
+        const tdY = document.createElement('td');
+        const inpY = document.createElement('input');
+        inpY.type = 'number';
+        inpY.step = 'any';
+        inpY.inputMode = 'decimal';
+        inpY.placeholder = '輸入 Y';
+        inpY.value = row.y;
+        inpY.dataset.index = idx;
+        inpY.dataset.col = 'y';
+        inpY.addEventListener('input', (e) => {
+          state.rows[idx].y = e.target.value;
+          inpY.classList.remove('input-error');
+        });
+        inpY.addEventListener('keydown', (e) => handleSetupKeydown(e, idx, 'y'));
+        inpY.addEventListener('paste', (e) => handleManualTablePaste(e, idx));
+        tdY.appendChild(inpY);
+
+        const tdDel = document.createElement('td');
+        tdDel.className = 'row-action';
+        const btnDel = document.createElement('button');
+        btnDel.type = 'button';
+        btnDel.className = 'btn-icon-del';
+        btnDel.textContent = '×';
+        btnDel.title = '刪除此列';
+        btnDel.addEventListener('click', () => {
+          if (state.rows.length <= 2) {
+            state.rows[idx] = { x: '', y: '' };
+          } else {
+            state.rows.splice(idx, 1);
+          }
+          renderAllInputViews();
+        });
+        tdDel.appendChild(btnDel);
+
+        tr.appendChild(tdIdx);
+        tr.appendChild(tdX);
+        tr.appendChild(tdY);
+        tr.appendChild(tdDel);
+        setupTbody.appendChild(tr);
+      });
+    }
+
+    function handleSetupKeydown(e, idx, col) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      if (col === 'x') {
+        const nextY = setupTbody.querySelector(`input[data-index="${idx}"][data-col="y"]`);
+        if (nextY) nextY.focus();
+      } else {
+        if (idx + 1 >= state.rows.length) {
+          state.rows.push({ x: '', y: '' });
+          renderAllInputViews();
+        }
+        const nextX = setupTbody.querySelector(`input[data-index="${idx + 1}"][data-col="x"]`);
+        if (nextX) nextX.focus();
+      }
+    }
+
+    function handleManualTablePaste(e, startIdx) {
+      const text = (e.clipboardData || window.clipboardData).getData('text');
+      if (!text || (!text.includes('\n') && !text.includes('\t'))) return;
+      e.preventDefault();
+
+      const lines = text.trim().split(/\r?\n/);
+      let currentIdx = startIdx;
+      lines.forEach((line) => {
+        const parts = line.trim().split(/[\t,\s]+/);
+        if (parts.length >= 2) {
+          const xv = parseFloat(parts[0]);
+          const yv = parseFloat(parts[1]);
+          if (!isNaN(xv) && !isNaN(yv)) {
+            if (currentIdx >= state.rows.length) {
+              state.rows.push({ x: String(xv), y: String(yv) });
+            } else {
+              state.rows[currentIdx] = { x: String(xv), y: String(yv) };
+            }
+            currentIdx++;
+          }
+        }
+      });
+      renderAllInputViews();
+    }
+
+    // ================= SPREADSHEET TABLE (MODE B: EXCEL / SHEETS PASTE) =================
+    function renderSheetTable() {
+      const xl = formatAxisLabel(xNameInput.value, xUnitInput.value) || 'X 軸（未命名）';
+      const yl = formatAxisLabel(yNameInput.value, yUnitInput.value) || 'Y 軸（未命名）';
+
+      sheetGroupCount.textContent = `目前組數：${state.rows.length} 組`;
+      btnSheetTranspose.textContent = state.sheetTransposed
+        ? '⇄ 轉置（目前：橫向）'
+        : '⇄ 轉置（目前：直向）';
+
+      const table = document.createElement('table');
+      table.className = 'sheet-table';
+
+      if (!state.sheetTransposed) {
+        // Vertical layout: X and Y headers on top row, N data rows below
+        const thead = document.createElement('thead');
+        const headTr = document.createElement('tr');
+
+        const thCorner = document.createElement('th');
+        thCorner.className = 'sheet-corner';
+        thCorner.textContent = '組別';
+
+        const thX = document.createElement('th');
+        thX.className = 'sheet-axis-header';
+        thX.id = 'sheet-axis-x-label';
+        thX.textContent = xl;
+
+        const thY = document.createElement('th');
+        thY.className = 'sheet-axis-header';
+        thY.id = 'sheet-axis-y-label';
+        thY.textContent = yl;
+
+        headTr.appendChild(thCorner);
+        headTr.appendChild(thX);
+        headTr.appendChild(thY);
+        thead.appendChild(headTr);
+        table.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+        state.rows.forEach((row, idx) => {
+          const tr = document.createElement('tr');
+
+          const tdIdx = document.createElement('td');
+          tdIdx.className = 'sheet-row-idx';
+          tdIdx.textContent = idx + 1;
+
+          const tdX = document.createElement('td');
+          const inpX = document.createElement('input');
+          inpX.type = 'number';
+          inpX.step = 'any';
+          inpX.inputMode = 'decimal';
+          inpX.className = 'sheet-cell-input';
+          inpX.placeholder = idx === 0 ? '貼上或輸入' : '';
+          inpX.value = row.x;
+          inpX.dataset.index = idx;
+          inpX.dataset.col = 'x';
+          inpX.addEventListener('input', (e) => {
+            state.rows[idx].x = e.target.value;
+            inpX.classList.remove('input-error');
+          });
+          inpX.addEventListener('paste', (e) => handleSheetPaste(e, idx, 'x'));
+          tdX.appendChild(inpX);
+
+          const tdY = document.createElement('td');
+          const inpY = document.createElement('input');
+          inpY.type = 'number';
+          inpY.step = 'any';
+          inpY.inputMode = 'decimal';
+          inpY.className = 'sheet-cell-input';
+          inpY.value = row.y;
+          inpY.dataset.index = idx;
+          inpY.dataset.col = 'y';
+          inpY.addEventListener('input', (e) => {
+            state.rows[idx].y = e.target.value;
+            inpY.classList.remove('input-error');
+          });
+          inpY.addEventListener('paste', (e) => handleSheetPaste(e, idx, 'y'));
+          tdY.appendChild(inpY);
+
+          tr.appendChild(tdIdx);
+          tr.appendChild(tdX);
+          tr.appendChild(tdY);
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+      } else {
+        // Transposed (Horizontal) layout: X and Y headers in first column on the left, N groups across columns
+        const thead = document.createElement('thead');
+        const headTr = document.createElement('tr');
+
+        const thCorner = document.createElement('th');
+        thCorner.className = 'sheet-axis-header sticky-col';
+        thCorner.style.background = '#e2e8f0';
+        thCorner.style.color = '#334155';
+        thCorner.textContent = '物理量 \\ 組別';
+        headTr.appendChild(thCorner);
+
+        state.rows.forEach((_, idx) => {
+          const thG = document.createElement('th');
+          thG.className = 'sheet-group-header';
+          thG.textContent = `第 ${idx + 1} 組`;
+          headTr.appendChild(thG);
+        });
+        thead.appendChild(headTr);
+        table.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+
+        // Row 1: X axis
+        const trX = document.createElement('tr');
+        const tdXHeader = document.createElement('th');
+        tdXHeader.className = 'sheet-axis-header sticky-col';
+        tdXHeader.id = 'sheet-axis-x-label';
+        tdXHeader.textContent = xl;
+        trX.appendChild(tdXHeader);
+
+        state.rows.forEach((row, idx) => {
+          const td = document.createElement('td');
+          const inp = document.createElement('input');
+          inp.type = 'number';
+          inp.step = 'any';
+          inp.inputMode = 'decimal';
+          inp.className = 'sheet-cell-input';
+          inp.placeholder = idx === 0 ? '貼上或輸入' : '';
+          inp.value = row.x;
+          inp.dataset.index = idx;
+          inp.dataset.col = 'x';
+          inp.addEventListener('input', (e) => {
+            state.rows[idx].x = e.target.value;
+            inp.classList.remove('input-error');
+          });
+          inp.addEventListener('paste', (e) => handleSheetPaste(e, idx, 'x'));
+          td.appendChild(inp);
+          trX.appendChild(td);
+        });
+
+        // Row 2: Y axis
+        const trY = document.createElement('tr');
+        const tdYHeader = document.createElement('th');
+        tdYHeader.className = 'sheet-axis-header sticky-col';
+        tdYHeader.id = 'sheet-axis-y-label';
+        tdYHeader.textContent = yl;
+        trY.appendChild(tdYHeader);
+
+        state.rows.forEach((row, idx) => {
+          const td = document.createElement('td');
+          const inp = document.createElement('input');
+          inp.type = 'number';
+          inp.step = 'any';
+          inp.inputMode = 'decimal';
+          inp.className = 'sheet-cell-input';
+          inp.value = row.y;
+          inp.dataset.index = idx;
+          inp.dataset.col = 'y';
+          inp.addEventListener('input', (e) => {
+            state.rows[idx].y = e.target.value;
+            inp.classList.remove('input-error');
+          });
+          inp.addEventListener('paste', (e) => handleSheetPaste(e, idx, 'y'));
+          td.appendChild(inp);
+          trY.appendChild(td);
+        });
+
+        tbody.appendChild(trX);
+        tbody.appendChild(trY);
+        table.appendChild(tbody);
+      }
+
+      sheetGridContainer.innerHTML = '';
+      sheetGridContainer.appendChild(table);
+    }
+
+    function parseClipboardMatrix(text) {
+      const rawLines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+      // Remove trailing empty line common in spreadsheet copies
+      while (rawLines.length > 0 && rawLines[rawLines.length - 1].trim() === '') {
+        rawLines.pop();
+      }
+      return rawLines.map((line) =>
+        line.includes('\t') ? line.split('\t').map((c) => c.trim()) : line.trim().split(/[\s,]+/)
+      );
+    }
+
+    function handleSheetPaste(e, startIdx, targetAxis) {
+      const text = (e.clipboardData || window.clipboardData).getData('text');
+      if (!text) return;
+
+      const matrix = parseClipboardMatrix(text);
+      const isSingleCell = matrix.length === 1 && matrix[0].length === 1;
+      if (isSingleCell) return; // Let normal single-number paste proceed
+
+      e.preventDefault();
+
+      const ensureRowExists = (idx) => {
+        while (state.rows.length <= idx) {
+          state.rows.push({ x: '', y: '' });
+        }
+      };
+
+      if (!state.sheetTransposed) {
+        // Vertical table paste
+        let writeIdx = startIdx;
+        matrix.forEach((cells) => {
+          if (cells.length >= 2) {
+            const xv = parseFloat(cells[0]);
+            const yv = parseFloat(cells[1]);
+            // Automatically skip text header row if both are NaN
+            if (Number.isNaN(xv) && Number.isNaN(yv)) return;
+            ensureRowExists(writeIdx);
+            if (!Number.isNaN(xv)) state.rows[writeIdx].x = String(xv);
+            if (!Number.isNaN(yv)) state.rows[writeIdx].y = String(yv);
+            writeIdx++;
+          } else if (cells.length === 1 && cells[0] !== '') {
+            const val = parseFloat(cells[0]);
+            if (Number.isNaN(val)) return;
+            ensureRowExists(writeIdx);
+            state.rows[writeIdx][targetAxis] = String(val);
+            writeIdx++;
+          }
+        });
+      } else {
+        // Transposed (Horizontal) table paste
+        if (matrix.length >= 2) {
+          // 2 rows pasted (Row 0 -> X, Row 1 -> Y)
+          const rowX = matrix[0];
+          const rowY = matrix[1];
+          const maxLen = Math.max(rowX.length, rowY.length);
+          let writeIdx = startIdx;
+
+          for (let c = 0; c < maxLen; c++) {
+            const rawX = rowX[c] !== undefined ? rowX[c] : '';
+            const rawY = rowY[c] !== undefined ? rowY[c] : '';
+            const xv = parseFloat(rawX);
+            const yv = parseFloat(rawY);
+            // Automatically skip text header column if both are NaN
+            if (Number.isNaN(xv) && Number.isNaN(yv)) continue;
+            ensureRowExists(writeIdx);
+            if (!Number.isNaN(xv)) state.rows[writeIdx].x = String(xv);
+            if (!Number.isNaN(yv)) state.rows[writeIdx].y = String(yv);
+            writeIdx++;
+          }
+        } else if (matrix.length === 1) {
+          // 1 row pasted across columns into targetAxis ('x' or 'y')
+          let writeIdx = startIdx;
+          matrix[0].forEach((cell) => {
+            const val = parseFloat(cell);
+            if (Number.isNaN(val)) return;
+            ensureRowExists(writeIdx);
+            state.rows[writeIdx][targetAxis] = String(val);
+            writeIdx++;
+          });
+        }
+      }
+
+      renderAllInputViews();
+    }
+
+    function renderAllInputViews() {
+      renderSetupTable();
+      renderSheetTable();
+    }
+
+    // ================= SETUP EVENTS =================
+    xNameInput.addEventListener('input', updateAxisHeadersEverywhere);
+    xUnitInput.addEventListener('input', updateAxisHeadersEverywhere);
+    yNameInput.addEventListener('input', updateAxisHeadersEverywhere);
+    yUnitInput.addEventListener('input', updateAxisHeadersEverywhere);
+
+    document.querySelectorAll('input[name="chart-type"]').forEach((radio) => {
+      radio.addEventListener('change', (e) => {
+        state.chartType = e.target.value;
+        cardScatter.classList.toggle('selected', state.chartType === 'scatter');
+        cardBar.classList.toggle('selected', state.chartType === 'bar');
+      });
+    });
+
+    // Mode Tabs
+    tabManualMode.addEventListener('click', () => {
+      state.inputMode = 'manual';
+      tabManualMode.classList.add('active');
+      tabManualMode.setAttribute('aria-selected', 'true');
+      tabSheetMode.classList.remove('active');
+      tabSheetMode.setAttribute('aria-selected', 'false');
+      manualInputSection.classList.remove('hidden');
+      sheetInputSection.classList.add('hidden');
+      renderSetupTable();
+    });
+
+    tabSheetMode.addEventListener('click', () => {
+      state.inputMode = 'sheet';
+      tabSheetMode.classList.add('active');
+      tabSheetMode.setAttribute('aria-selected', 'true');
+      tabManualMode.classList.remove('active');
+      tabManualMode.setAttribute('aria-selected', 'false');
+      sheetInputSection.classList.remove('hidden');
+      manualInputSection.classList.add('hidden');
+      renderSheetTable();
+    });
+
+    // Manual mode buttons
+    document.getElementById('btn-add-row').addEventListener('click', () => {
+      state.rows.push({ x: '', y: '' });
+      renderAllInputViews();
+    });
+
+    document.getElementById('btn-add-5rows').addEventListener('click', () => {
+      for (let i = 0; i < 5; i++) state.rows.push({ x: '', y: '' });
+      renderAllInputViews();
+    });
+
+    // Sheet mode buttons
+    document.getElementById('btn-sheet-inc').addEventListener('click', () => {
+      state.rows.push({ x: '', y: '' });
+      renderAllInputViews();
+    });
+
+    document.getElementById('btn-sheet-dec').addEventListener('click', () => {
+      if (state.rows.length <= 2) return;
+      state.rows.pop();
+      renderAllInputViews();
+    });
+
+    btnSheetTranspose.addEventListener('click', () => {
+      state.sheetTransposed = !state.sheetTransposed;
+      renderSheetTable();
+    });
+
+    document.getElementById('btn-sheet-clear').addEventListener('click', () => {
+      state.rows = state.rows.map(() => ({ x: '', y: '' }));
+      renderAllInputViews();
+      setupError.classList.add('hidden');
+    });
+
+    document.getElementById('btn-load-sample').addEventListener('click', () => {
+      xNameInput.value = '時間';
+      xUnitInput.value = 's';
+      yNameInput.value = '位置';
+      yUnitInput.value = 'cm';
+      state.rows = [
+        { x: '0.1', y: '2.1' },
+        { x: '0.2', y: '8.3' },
+        { x: '0.3', y: '18.2' },
+        { x: '0.4', y: '32.6' },
+        { x: '0.5', y: '50.4' },
+        { x: '0.6', y: '72.8' }
+      ];
+      updateAxisHeadersEverywhere();
+      renderAllInputViews();
+      setupError.classList.add('hidden');
+    });
+
+    document.getElementById('btn-clear-all').addEventListener('click', () => {
+      xNameInput.value = '';
+      xUnitInput.value = '';
+      yNameInput.value = '';
+      yUnitInput.value = '';
+      state.rows = [
+        { x: '', y: '' },
+        { x: '', y: '' },
+        { x: '', y: '' },
+        { x: '', y: '' },
+        { x: '', y: '' }
+      ];
+      updateAxisHeadersEverywhere();
+      renderAllInputViews();
+      setupError.classList.add('hidden');
+    });
+
+    document.getElementById('btn-confirm').addEventListener('click', () => {
+      setupError.classList.add('hidden');
+      const xName = xNameInput.value.trim();
+      const yName = yNameInput.value.trim();
+
+      if (!xName || !yName) {
+        showSetupError('請先填寫 X 軸與 Y 軸的物理量名稱。');
+        return;
+      }
+
+      const validRows = [];
+      let hasPartialError = false;
+
+      state.rows.forEach((r, idx) => {
+        const xs = String(r.x).trim();
+        const ys = String(r.y).trim();
+        if (xs === '' && ys === '') return;
+
+        const xn = Number(xs);
+        const yn = Number(ys);
+        if (xs === '' || ys === '' || Number.isNaN(xn) || Number.isNaN(yn)) {
+          hasPartialError = true;
+          document
+            .querySelectorAll(`input[data-index="${idx}"][data-col="x"]`)
+            .forEach((el) => {
+              if (xs === '' || Number.isNaN(xn)) el.classList.add('input-error');
+            });
+          document
+            .querySelectorAll(`input[data-index="${idx}"][data-col="y"]`)
+            .forEach((el) => {
+              if (ys === '' || Number.isNaN(yn)) el.classList.add('input-error');
+            });
+        } else {
+          validRows.push({ x: xs, y: ys });
+        }
+      });
+
+      if (hasPartialError) {
+        showSetupError('部分數據組填寫不完整或格式錯誤（已用紅框標示），請補齊或清除該組。');
+        return;
+      }
+
+      if (validRows.length < 2) {
+        showSetupError('請至少輸入 2 組完整的 (X, Y) 實驗數據。');
+        return;
+      }
+
+      state.xName = xName;
+      state.xUnit = xUnitInput.value.trim();
+      state.yName = yName;
+      state.yUnit = yUnitInput.value.trim();
+      state.rows = validRows;
+
+      enterAnalysisWorkspace();
+    });
+
+    function showSetupError(msg) {
+      setupError.textContent = msg;
+      setupError.classList.remove('hidden');
+      setupError.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // ================= REGRESSION & MATH ENGINE =================
+    function computeR2(ys, yPreds) {
+      const n = ys.length;
+      const yMean = ys.reduce((a, b) => a + b, 0) / n;
+      let ssTot = 0;
+      let ssRes = 0;
+      for (let i = 0; i < n; i++) {
+        ssTot += Math.pow(ys[i] - yMean, 2);
+        ssRes += Math.pow(ys[i] - yPreds[i], 2);
+      }
+      if (ssTot === 0) return ssRes === 0 ? 1 : 0;
+      return 1 - ssRes / ssTot;
+    }
+
+    function formatCoef(val, forceSign = false) {
+      if (Math.abs(val) < 1e-12) val = 0;
+      const absVal = Math.abs(val);
+      let str;
+      if (absVal !== 0 && (absVal >= 1e6 || absVal < 1e-3)) {
+        str = absVal.toExponential(4);
+      } else {
+        str = Number(absVal.toFixed(4)).toString();
+      }
+      if (forceSign) {
+        return val < 0 ? ` - ${str}` : ` + ${str}`;
+      }
+      return val < 0 ? `-${str}` : str;
+    }
+
+    function solveLinearSystem(A, b) {
+      const n = b.length;
+      const M = A.map((row, i) => [...row, b[i]]);
+
+      for (let col = 0; col < n; col++) {
+        let maxRow = col;
+        for (let row = col + 1; row < n; row++) {
+          if (Math.abs(M[row][col]) > Math.abs(M[maxRow][col])) {
+            maxRow = row;
+          }
+        }
+        if (Math.abs(M[maxRow][col]) < 1e-14) {
+          return null;
+        }
+        [M[col], M[maxRow]] = [M[maxRow], M[col]];
+
+        for (let row = col + 1; row < n; row++) {
+          const factor = M[row][col] / M[col][col];
+          for (let j = col; j <= n; j++) {
+            M[row][j] -= factor * M[col][j];
+          }
+        }
+      }
+
+      const x = new Array(n).fill(0);
+      for (let i = n - 1; i >= 0; i--) {
+        let sum = M[i][n];
+        for (let j = i + 1; j < n; j++) {
+          sum -= M[i][j] * x[j];
+        }
+        x[i] = sum / M[i][i];
+      }
+      return x;
+    }
+
+    function fitPolynomial(xs, ys, degree) {
+      if (!Number.isInteger(degree) || degree < 1) {
+        return { error: '請輸入大於或等於 1 的整數次方。' };
+      }
+      const n = xs.length;
+      if (n < degree + 1) {
+        return {
+          error: `${degree} 次多項式至少需要 ${degree + 1} 組數據（目前僅 ${n} 組）。`
+        };
+      }
+
+      const xMean = xs.reduce((a, b) => a + b, 0) / n;
+      const xStd = Math.sqrt(xs.reduce((a, b) => a + Math.pow(b - xMean, 2), 0) / n);
+      if (xStd === 0) {
+        return { error: '所有 X 值皆相同，無法計算趨勢線。' };
+      }
+
+      const us = xs.map((x) => (x - xMean) / xStd);
+      const m = degree + 1;
+
+      const powSums = new Array(2 * degree + 1).fill(0);
+      for (let p = 0; p <= 2 * degree; p++) {
+        powSums[p] = us.reduce((acc, u) => acc + Math.pow(u, p), 0);
+      }
+
+      const A = Array.from({ length: m }, (_, i) =>
+        Array.from({ length: m }, (_, j) => powSums[i + j])
+      );
+      const b = Array.from({ length: m }, (_, i) =>
+        us.reduce((acc, u, idx) => acc + ys[idx] * Math.pow(u, i), 0)
+      );
+
+      const uCoeffs = solveLinearSystem(A, b);
+      if (!uCoeffs) {
+        return { error: '數據點 X 座標重複過多，無法求解該次方多項式。' };
+      }
+
+      const c = new Array(m).fill(0);
+      const comb = Array.from({ length: m }, () => new Array(m).fill(0));
+      for (let i = 0; i < m; i++) {
+        comb[i][0] = 1;
+        for (let j = 1; j <= i; j++) {
+          comb[i][j] = comb[i - 1][j - 1] + comb[i - 1][j];
+        }
+      }
+
+      for (let k = 0; k < m; k++) {
+        const scale = uCoeffs[k] / Math.pow(xStd, k);
+        for (let j = 0; j <= k; j++) {
+          c[j] += scale * comb[k][j] * Math.pow(-xMean, k - j);
+        }
+      }
+
+      const predict = (x) => {
+        let res = 0;
+        for (let k = degree; k >= 0; k--) {
+          res = res * x + c[k];
+        }
+        return res;
+      };
+
+      const yPreds = xs.map(predict);
+      const r2 = computeR2(ys, yPreds);
+
+      let eqHtml = 'y = ';
+      let eqPlain = 'y = ';
+      const superscripts = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+      const toSup = (num) => String(num).split('').map((d) => superscripts[d] || d).join('');
+
+      for (let k = degree; k >= 0; k--) {
+        const isFirst = k === degree;
+        const termCoef = formatCoef(c[k], !isFirst);
+        if (k === 0) {
+          eqHtml += termCoef;
+          eqPlain += termCoef;
+        } else if (k === 1) {
+          eqHtml += `${termCoef}x`;
+          eqPlain += `${termCoef}x`;
+        } else {
+          eqHtml += `${termCoef}x<sup>${k}</sup>`;
+          eqPlain += `${termCoef}x${toSup(k)}`;
+        }
+      }
+
+      return { predict, equationHtml: eqHtml, equationPlain: eqPlain, r2 };
+    }
+
+    function fitLinear(xs, ys) {
+      return fitPolynomial(xs, ys, 1);
+    }
+
+    function fitExponential(xs, ys) {
+      if (ys.some((y) => y <= 0)) {
+        return {
+          error: '數據包含 Y ≤ 0 的數值，無法計算指數趨勢線（要求所有 Y > 0）。'
+        };
+      }
+      const lnYs = ys.map((y) => Math.log(y));
+      const n = xs.length;
+      const xMean = xs.reduce((a, b) => a + b, 0) / n;
+      const lnyMean = lnYs.reduce((a, b) => a + b, 0) / n;
+      let num = 0;
+      let den = 0;
+      for (let i = 0; i < n; i++) {
+        num += (xs[i] - xMean) * (lnYs[i] - lnyMean);
+        den += Math.pow(xs[i] - xMean, 2);
+      }
+      if (den === 0) {
+        return { error: '所有 X 值皆相同，無法計算趨勢線。' };
+      }
+      const b = num / den;
+      const a = Math.exp(lnyMean - b * xMean);
+
+      const predict = (x) => a * Math.exp(b * x);
+      const yPreds = xs.map(predict);
+      const r2 = computeR2(ys, yPreds);
+
+      const eqHtml = `y = ${formatCoef(a)} · e<sup>${formatCoef(b)}x</sup>`;
+      const eqPlain = `y = ${formatCoef(a)} · e^(${formatCoef(b)}x)`;
+      return { predict, equationHtml: eqHtml, equationPlain: eqPlain, r2 };
+    }
+
+    function fitLogarithmic(xs, ys) {
+      if (xs.some((x) => x <= 0)) {
+        return {
+          error: '數據包含 X ≤ 0 的數值，無法計算對數趨勢線（要求所有 X > 0）。'
+        };
+      }
+      const lnXs = xs.map((x) => Math.log(x));
+      const n = lnXs.length;
+      const lnxMean = lnXs.reduce((a, b) => a + b, 0) / n;
+      const yMean = ys.reduce((a, b) => a + b, 0) / n;
+      let num = 0;
+      let den = 0;
+      for (let i = 0; i < n; i++) {
+        num += (lnXs[i] - lnxMean) * (ys[i] - yMean);
+        den += Math.pow(lnXs[i] - lnxMean, 2);
+      }
+      if (den === 0) {
+        return { error: '所有 X 值皆相同，無法計算趨勢線。' };
+      }
+      const a = num / den;
+      const b = yMean - a * lnxMean;
+
+      const predict = (x) => a * Math.log(x) + b;
+      const yPreds = xs.map(predict);
+      const r2 = computeR2(ys, yPreds);
+
+      const eqHtml = `y = ${formatCoef(a)} ln(x)${formatCoef(b, true)}`;
+      const eqPlain = `y = ${formatCoef(a)} ln(x)${formatCoef(b, true)}`;
+      return { predict, equationHtml: eqHtml, equationPlain: eqPlain, r2 };
+    }
+
+    function calculateRegression(points) {
+      const xs = points.map((p) => p.x);
+      const ys = points.map((p) => p.y);
+
+      switch (state.trendType) {
+        case 'linear':
+          return fitLinear(xs, ys);
+        case 'parabola':
+          return fitPolynomial(xs, ys, 2);
+        case 'polynomial':
+          return fitPolynomial(xs, ys, state.polyDegree);
+        case 'exponential':
+          return fitExponential(xs, ys);
+        case 'logarithmic':
+          return fitLogarithmic(xs, ys);
+        default:
+          return fitLinear(xs, ys);
+      }
+    }
+
+    // ================= ANALYSIS WORKSPACE =================
+    function enterAnalysisWorkspace() {
+      setupScreen.classList.add('hidden');
+      analysisScreen.classList.remove('hidden');
+
+      const xLabel = formatAxisLabel(state.xName, state.xUnit);
+      const yLabel = formatAxisLabel(state.yName, state.yUnit);
+
+      headerChartTitle.textContent = `${state.yName} vs. ${state.xName}`;
+      headerChartType.textContent = state.chartType === 'scatter' ? '散布圖' : '長條圖';
+      chartPanelTitle.textContent = `${state.yName} 與 ${state.xName} 關係圖`;
+
+      liveThX.textContent = xLabel;
+      liveThY.textContent = yLabel;
+
+      const isBar = state.chartType === 'bar';
+      trendlineBarNotice.classList.toggle('hidden', !isBar);
+      trendlineControlsWrapper.classList.toggle('hidden', isBar);
+      chartLegendRow.classList.toggle('hidden', isBar);
+
+      chkTrendline.checked = state.showTrendline;
+      selTrendType.value = state.trendType;
+      inpPolyDegree.value = String(state.polyDegree);
+      polyDegreeGroup.classList.toggle('hidden', state.trendType !== 'polynomial');
+
+      chkShowEq.checked = state.showEquation;
+      chkShowR2.checked = state.showR2;
+      syncTrendlineControlStates();
+
+      renderLiveTable();
+      updateChartAndStats();
+    }
+
+    function syncTrendlineControlStates() {
+      const enabled = state.showTrendline;
+      selTrendType.disabled = !enabled;
+      inpPolyDegree.disabled = !enabled;
+      chkShowEq.disabled = !enabled;
+      chkShowR2.disabled = !enabled;
+      lblShowEq.classList.toggle('disabled', !enabled);
+      lblShowR2.classList.toggle('disabled', !enabled);
+    }
+
+    function renderLiveTable() {
+      liveTbody.innerHTML = '';
+      state.rows.forEach((row, idx) => {
+        const tr = document.createElement('tr');
+
+        const tdIdx = document.createElement('td');
+        tdIdx.className = 'row-num';
+        tdIdx.textContent = idx + 1;
+
+        const tdX = document.createElement('td');
+        const inpX = document.createElement('input');
+        inpX.type = 'number';
+        inpX.step = 'any';
+        inpX.inputMode = 'decimal';
+        inpX.value = row.x;
+        inpX.addEventListener('input', (e) => {
+          state.rows[idx].x = e.target.value;
+          updateChartAndStats();
+        });
+        tdX.appendChild(inpX);
+
+        const tdY = document.createElement('td');
+        const inpY = document.createElement('input');
+        inpY.type = 'number';
+        inpY.step = 'any';
+        inpY.inputMode = 'decimal';
+        inpY.value = row.y;
+        inpY.addEventListener('input', (e) => {
+          state.rows[idx].y = e.target.value;
+          updateChartAndStats();
+        });
+        tdY.appendChild(inpY);
+
+        const tdDel = document.createElement('td');
+        tdDel.className = 'row-action';
+        const btnDel = document.createElement('button');
+        btnDel.type = 'button';
+        btnDel.className = 'btn-icon-del';
+        btnDel.textContent = '×';
+        btnDel.title = '刪除此列';
+        btnDel.addEventListener('click', () => {
+          if (state.rows.length <= 2) {
+            alert('至少須保留 2 組數據以進行繪圖。');
+            return;
+          }
+          state.rows.splice(idx, 1);
+          renderLiveTable();
+          updateChartAndStats();
+        });
+        tdDel.appendChild(btnDel);
+
+        tr.appendChild(tdIdx);
+        tr.appendChild(tdX);
+        tr.appendChild(tdY);
+        tr.appendChild(tdDel);
+        liveTbody.appendChild(tr);
+      });
+    }
+
+    function getValidPointsFromState() {
+      const pts = [];
+      state.rows.forEach((r) => {
+        const xs = String(r.x).trim();
+        const ys = String(r.y).trim();
+        if (xs === '' || ys === '') return;
+        const xn = Number(xs);
+        const yn = Number(ys);
+        if (!Number.isNaN(xn) && !Number.isNaN(yn) && Number.isFinite(xn) && Number.isFinite(yn)) {
+          pts.push({ x: xn, y: yn });
+        }
+      });
+      return pts;
+    }
+
+    const whiteBgPlugin = {
+      id: 'customCanvasBackgroundColor',
+      beforeDraw: (chart) => {
+        const { ctx } = chart;
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-over';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, chart.width, chart.height);
+        ctx.restore();
+      }
+    };
+
+    function updateOverlayStatsBox(reg) {
+      lastRegResult = reg;
+
+      if (state.chartType === 'bar' || !state.showTrendline) {
+        chartOverlayStats.classList.add('hidden');
+        return;
+      }
+
+      if (!reg) {
+        chartOverlayStats.classList.add('hidden');
+        return;
+      }
+
+      if (reg.error) {
+        chartOverlayStats.classList.remove('hidden');
+        overlayEqRow.classList.add('hidden');
+        overlayR2Row.classList.add('hidden');
+        overlayWarnRow.textContent = reg.error;
+        overlayWarnRow.classList.remove('hidden');
+        return;
+      }
+
+      overlayWarnRow.classList.add('hidden');
+
+      const showEq = state.showEquation;
+      const showR2 = state.showR2;
+
+      if (!showEq && !showR2) {
+        chartOverlayStats.classList.add('hidden');
+        return;
+      }
+
+      chartOverlayStats.classList.remove('hidden');
+      overlayEqRow.classList.toggle('hidden', !showEq);
+      overlayR2Row.classList.toggle('hidden', !showR2);
+
+      if (showEq) {
+        eqOutput.innerHTML = reg.equationHtml;
+      }
+      if (showR2) {
+        r2Output.textContent = Number.isFinite(reg.r2) ? reg.r2.toFixed(4) : '—';
+      }
+    }
+
+    function updateChartAndStats() {
+      const points = getValidPointsFromState();
+      const xLabel = formatAxisLabel(state.xName, state.xUnit);
+      const yLabel = formatAxisLabel(state.yName, state.yUnit);
+
+      if (chartInstance) {
+        chartInstance.destroy();
+        chartInstance = null;
+      }
+
+      const ctx = document.getElementById('main-chart').getContext('2d');
+
+      if (state.chartType === 'bar') {
+        updateOverlayStatsBox(null);
+        chartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: points.map((p) => String(p.x)),
+            datasets: [
+              {
+                label: yLabel,
+                data: points.map((p) => p.y),
+                backgroundColor: 'rgba(29, 78, 216, 0.78)',
+                borderColor: 'rgba(29, 78, 216, 1)',
+                borderWidth: 1.5,
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            plugins: {
+              legend: { display: false },
+              title: { display: false }
+            },
+            scales: {
+              x: {
+                title: { display: true, text: xLabel, font: { size: 14, weight: 'bold' }, color: '#1e293b' }
+              },
+              y: {
+                beginAtZero: true,
+                title: { display: true, text: yLabel, font: { size: 14, weight: 'bold' }, color: '#1e293b' }
+              }
+            }
+          },
+          plugins: [whiteBgPlugin]
+        });
+        return;
+      }
+
+      // Scatter Plot Mode
+      legendTrendItem.classList.toggle('hidden', !state.showTrendline);
+
+      const datasets = [
+        {
+          label: '實驗數據點',
+          data: points,
+          backgroundColor: '#1d4ed8',
+          borderColor: '#1e3a8a',
+          pointRadius: 5.5,
+          pointHoverRadius: 7,
+          showLine: false
+        }
+      ];
+
+      if (!state.showTrendline) {
+        updateOverlayStatsBox(null);
+      } else if (points.length < 2) {
+        updateOverlayStatsBox({ error: '有效數據不足 2 組，無法計算趨勢線' });
+      } else {
+        const reg = calculateRegression(points);
+        updateOverlayStatsBox(reg);
+
+        if (!reg.error) {
+          const xs = points.map((p) => p.x);
+          let xMin = Math.min(...xs);
+          let xMax = Math.max(...xs);
+          const span = xMax - xMin || 1;
+          let startX = xMin - span * 0.03;
+          let endX = xMax + span * 0.03;
+
+          if (state.trendType === 'logarithmic' && startX <= 0) {
+            startX = Math.max(xMin * 0.5, 1e-4);
+          }
+
+          const curvePoints = [];
+          const steps = 160;
+          for (let i = 0; i <= steps; i++) {
+            const cx = startX + ((endX - startX) * i) / steps;
+            const cy = reg.predict(cx);
+            if (Number.isFinite(cy)) {
+              curvePoints.push({ x: cx, y: cy });
+            }
+          }
+
+          datasets.push({
+            label: '趨勢線',
+            data: curvePoints,
+            type: 'line',
+            borderColor: '#dc2626',
+            borderWidth: 2.2,
+            borderDash: [6, 4],
+            pointRadius: 0,
+            pointHoverRadius: 0,
+            fill: false,
+            tension: 0
+          });
+        }
+      }
+
+      chartInstance = new Chart(ctx, {
+        type: 'scatter',
+        data: { datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          plugins: {
+            legend: { display: false },
+            title: { display: false }
+          },
+          scales: {
+            x: {
+              type: 'linear',
+              position: 'bottom',
+              title: { display: true, text: xLabel, font: { size: 14, weight: 'bold' }, color: '#1e293b' },
+              grid: { color: '#e2e8f0' }
+            },
+            y: {
+              title: { display: true, text: yLabel, font: { size: 14, weight: 'bold' }, color: '#1e293b' },
+              grid: { color: '#e2e8f0' }
+            }
+          }
+        },
+        plugins: [whiteBgPlugin]
+      });
+    }
+
+    // ================= WORKSPACE CONTROLS =================
+    chkTrendline.addEventListener('change', (e) => {
+      state.showTrendline = e.target.checked;
+      syncTrendlineControlStates();
+      updateChartAndStats();
+    });
+
+    selTrendType.addEventListener('change', (e) => {
+      state.trendType = e.target.value;
+      polyDegreeGroup.classList.toggle('hidden', state.trendType !== 'polynomial');
+      updateChartAndStats();
+    });
+
+    inpPolyDegree.addEventListener('input', (e) => {
+      const val = Number(e.target.value);
+      state.polyDegree = val;
+      updateChartAndStats();
+    });
+
+    chkShowEq.addEventListener('change', (e) => {
+      state.showEquation = e.target.checked;
+      updateOverlayStatsBox(lastRegResult);
+    });
+
+    chkShowR2.addEventListener('change', (e) => {
+      state.showR2 = e.target.checked;
+      updateOverlayStatsBox(lastRegResult);
+    });
+
+    document.getElementById('btn-live-add-row').addEventListener('click', () => {
+      state.rows.push({ x: '', y: '' });
+      renderLiveTable();
+    });
+
+    document.getElementById('btn-back').addEventListener('click', () => {
+      analysisScreen.classList.add('hidden');
+      setupScreen.classList.remove('hidden');
+      renderAllInputViews();
+    });
+
+    // Export composite PNG including Title, Legend, and Equation/R^2 box at top-right
+    document.getElementById('btn-export-png').addEventListener('click', () => {
+      if (!chartInstance) return;
+      const chartCanvas = chartInstance.canvas;
+      const dpr = window.devicePixelRatio || 1;
+      const w = chartCanvas.width;
+      const headerH = Math.round(74 * dpr);
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = w;
+      outCanvas.height = chartCanvas.height + headerH;
+
+      const ctx = outCanvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+
+      // Draw Chart Title & Legend on top-left/center
+      const titleText = `${state.yName} 與 ${state.xName} 關係圖`;
+      ctx.fillStyle = '#0f172a';
+      ctx.font = `bold ${Math.round(18 * dpr)}px -apple-system, "Noto Sans TC", sans-serif`;
+      ctx.textAlign = 'left';
+      ctx.fillText(titleText, Math.round(24 * dpr), Math.round(30 * dpr));
+
+      if (state.chartType === 'scatter') {
+        const yLeg = Math.round(54 * dpr);
+        // Blue dot
+        ctx.beginPath();
+        ctx.arc(Math.round(30 * dpr), yLeg - Math.round(4 * dpr), Math.round(5 * dpr), 0, Math.PI * 2);
+        ctx.fillStyle = '#1d4ed8';
+        ctx.fill();
+        ctx.fillStyle = '#475569';
+        ctx.font = `${Math.round(13 * dpr)}px -apple-system, "Noto Sans TC", sans-serif`;
+        ctx.fillText('實驗數據點', Math.round(42 * dpr), yLeg);
+
+        if (state.showTrendline) {
+          ctx.save();
+          ctx.setLineDash([Math.round(5 * dpr), Math.round(3 * dpr)]);
+          ctx.strokeStyle = '#dc2626';
+          ctx.lineWidth = Math.round(2.2 * dpr);
+          ctx.beginPath();
+          ctx.moveTo(Math.round(125 * dpr), yLeg - Math.round(4 * dpr));
+          ctx.lineTo(Math.round(148 * dpr), yLeg - Math.round(4 * dpr));
+          ctx.stroke();
+          ctx.restore();
+          ctx.fillText('趨勢線', Math.round(154 * dpr), yLeg);
+        }
+
+        // Draw top-right Equation & R^2 box if visible and valid
+        if (state.showTrendline && lastRegResult && !lastRegResult.error && (state.showEquation || state.showR2)) {
+          const lines = [];
+          if (state.showEquation) lines.push(`趨勢線方程式：${lastRegResult.equationPlain}`);
+          if (state.showR2 && Number.isFinite(lastRegResult.r2)) {
+            lines.push(`決定係數 R²：${lastRegResult.r2.toFixed(4)}`);
+          }
+          ctx.font = `600 ${Math.round(13 * dpr)}px Consolas, monospace, "Noto Sans TC"`;
+          const maxLineW = Math.max(...lines.map((l) => ctx.measureText(l).width));
+          const boxPadX = Math.round(12 * dpr);
+          const boxW = maxLineW + boxPadX * 2;
+          const boxH = Math.round((lines.length === 2 ? 52 : 32) * dpr);
+          const boxX = w - boxW - Math.round(20 * dpr);
+          const boxY = Math.round(12 * dpr);
+
+          ctx.fillStyle = '#f8fafc';
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = Math.round(1 * dpr);
+          ctx.fillRect(boxX, boxY, boxW, boxH);
+          ctx.strokeRect(boxX, boxY, boxW, boxH);
+
+          ctx.fillStyle = '#0f172a';
+          lines.forEach((line, i) => {
+            ctx.fillText(line, boxX + boxPadX, boxY + Math.round((21 + i * 21) * dpr));
+          });
+        }
+      }
+
+      ctx.drawImage(chartCanvas, 0, headerH);
+
+      const link = document.createElement('a');
+      link.download = `${state.yName}_vs_${state.xName}.png`;
+      link.href = outCanvas.toDataURL('image/png', 1);
+      link.click();
+    });
+
+    // ================= INIT =================
+    renderAllInputViews();
+  </script>
+</body>
+</html>
